@@ -15,16 +15,21 @@ export function TeamSelector({
   room,
   value,
   onChange,
+  label = "Recording for team",
+  hint = "Host-assisted entry is trust-based. Keep the other team's answer private.",
 }: {
   room: GameComponentProps["room"];
   value: number;
   onChange: (team: number) => void;
+  label?: string;
+  hint?: string;
 }) {
   if (room.role !== "host") return null;
   return (
     <label className="team-selector">
-      Recording for team
+      {label}
       <select
+        aria-label={label}
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
       >
@@ -34,10 +39,7 @@ export function TeamSelector({
           </option>
         ))}
       </select>
-      <small>
-        Host-assisted entry is trust-based. Keep the other team’s answer
-        private.
-      </small>
+      <small>{hint}</small>
     </label>
   );
 }

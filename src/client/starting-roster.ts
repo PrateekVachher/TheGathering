@@ -1,13 +1,8 @@
-const originalGuests = [
-  "Amanda",
-  "Eddy",
-  "Pranit",
-  "Winnie",
-  "Alex",
-  "Catherine",
-  "Prateek",
-];
-export const confirmedGuests = [...originalGuests, "Nick"];
+import {
+  originalGuests,
+  defaultGuests as confirmedGuests,
+} from "../shared/people";
+export { confirmedGuests };
 export const startingRosterKey = "gathering:starting-roster";
 const nickMigrationKey = "gathering:starting-roster:nick-v1";
 export function validateRoster(names: unknown): string[] {

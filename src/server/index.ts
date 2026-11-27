@@ -1,4 +1,5 @@
 import express from "express";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { createServer } from "node:http";
 import { resolve } from "node:path";
 import { Server } from "socket.io";
@@ -19,6 +20,10 @@ import {
 } from "../games/feud/audio/narration";
 import { celebrityCredits, getCelebrityPhoto } from "../games/headsup/server";
 import { getBuzzerPhoto } from "../games/buzzer/server";
+import { BlobCameraStore, FileCameraStore } from "./camera-store";
+import { CameraAlbum, cameraRouter, localCameraManagementHash } from "./camera";
+import { SHARED_PARTY_CODE } from "../shared/party";
+import { defaultGuests } from "../shared/people";
 
 const app = express(),
   http = createServer(app),
@@ -42,6 +47,25 @@ const storyService = process.env.AZURE_STORY_ENDPOINT
     )
   : null;
 const director = storyService ? new StoryDirector(engine, storyService) : null;
+const cameraHash =
+  process.env.CAMERA_MANAGEMENT_KEY_HASH ??
+  (process.env.AZURE_STORAGE_ACCOUNT_URL
+    ? null
+    : await localCameraManagementHash());
+if (!cameraHash)
+  throw new Error(
+    "Set CAMERA_MANAGEMENT_KEY_HASH before deploying the shared camera.",
+  );
+const cameraAlbum = new CameraAlbum(
+  process.env.AZURE_STORAGE_ACCOUNT_URL
+    ? new BlobCameraStore(process.env.AZURE_STORAGE_ACCOUNT_URL)
+    : new FileCameraStore(),
+  cameraHash,
+);
+const sharedHostToken = createHmac("sha256", cameraHash)
+  .update("the-gathering-shared-host-v1")
+  .digest("base64url");
+const sharedHostHash = createHash("sha256").update(sharedHostToken).digest();
 let ready = false;
 app.disable("x-powered-by");
 app.set("trust proxy", 1);
@@ -100,6 +124,30 @@ app.get("/health", (_req, res) => {
   res
     .status(ready ? 200 : 503)
     .json({ status: ready ? "ready" : "restoring", bootId });
+});
+app.use("/api/camera", cameraRouter(cameraAlbum));
+app.get("/api/party", (_req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  res.json({
+    code: SHARED_PARTY_CODE,
+    development: process.env.NODE_ENV !== "production",
+  });
+});
+app.post("/api/party/host", (req, res) => {
+  const header = req.headers.authorization;
+  const key = header?.startsWith("Bearer ") ? header.slice(7) : "";
+  const isRecovery =
+    key.length >= 32 &&
+    key.length <= 200 &&
+    timingSafeEqual(createHash("sha256").update(key).digest(), sharedHostHash);
+  if (!isRecovery && !cameraAlbum.authorized(header)) {
+    res.status(403).json({
+      error: "Use the private host recovery key or the app management key.",
+    });
+    return;
+  }
+  res.setHeader("Cache-Control", "no-store");
+  res.json({ code: SHARED_PARTY_CODE, token: sharedHostToken });
 });
 app.get("/api/credits", (_req, res) => {
   res.json([
@@ -235,6 +283,15 @@ app.post("/api/rooms", async (_req, res, next) => {
           .optional(),
       })
       .parse(_req.body ?? {});
+    if (process.env.NODE_ENV === "production" && !data.demo) {
+      res
+        .status(409)
+        .json({
+          error:
+            "Everyone now shares one permanent party. Open the app home page; no new room is needed.",
+        });
+      return;
+    }
     const created = await engine.create(
       data.names,
       data.demo,
@@ -443,6 +500,14 @@ io.use((socket, next) => {
       events: 0,
       window: Date.now(),
     };
+    if (
+      process.env.NODE_ENV === "production" &&
+      auth.code !== SHARED_PARTY_CODE &&
+      !engine.get(auth.code).demo
+    )
+      throw new Error(
+        "Everyone now shares one permanent party. Reload the app home page to reconnect.",
+      );
     next();
   } catch (error) {
     next(
@@ -545,7 +610,15 @@ io.on("connection", (socket) => {
   });
 });
 await engine.init();
-for (const code of engine.rooms.keys()) director?.schedule(code);
+await engine.ensureSharedParty(defaultGuests, sharedHostToken);
+await cameraAlbum.init();
+for (const [code, room] of engine.rooms)
+  if (
+    process.env.NODE_ENV !== "production" ||
+    code === SHARED_PARTY_CODE ||
+    room.demo
+  )
+    director?.schedule(code);
 ready = true;
 const timer = setInterval(() => {
   void engine

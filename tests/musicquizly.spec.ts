@@ -7,7 +7,7 @@ test("MusicQuizly opens separately from the home and room menus", async ({
   await context.route("https://www.musicquizly.com/**", (route) =>
     route.fulfill({ contentType: "text/html", body: "<h1>MusicQuizly</h1>" }),
   );
-  await page.goto("/");
+  await page.goto("/dev");
   const music = page.getByRole("link", {
     name: "Play MusicQuizly (opens in a new tab)",
     exact: true,

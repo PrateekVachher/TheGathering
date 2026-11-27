@@ -34,6 +34,9 @@ import DemoControls from "./games/mafia/demo/DemoControls";
 import { PeopleSettings } from "./client/PeopleSettings";
 import { MusicQuizlyCard } from "./client/MusicQuizlyCard";
 import BuzzerSound from "./games/buzzer/Sound";
+import CameraPage, { CameraLink } from "./client/Camera";
+import SharedParty, { DevelopmentOnly } from "./client/SharedParty";
+import { SHARED_PARTY_CODE } from "./shared/party";
 import {
   readStartingRoster,
   saveStartingRoster,
@@ -45,7 +48,10 @@ import "./App.css";
 
 function Logo() {
   return (
-    <a className="brand" href="/">
+    <a
+      className="brand"
+      href={location.pathname.startsWith("/dev") ? "/dev" : "/"}
+    >
       <svg
         className="brand-emblem"
         width="36"
@@ -142,7 +148,7 @@ function Landing() {
       const result = await createRoom(people.names, demo);
       localStorage.setItem(credentialKey("host", result.code), result.token);
       completeRoomCreation();
-      location.assign(`/host/${result.code}`);
+      location.assign(`/dev/host/${result.code}`);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not create room.");
     } finally {
@@ -154,6 +160,7 @@ function Landing() {
       <header className="masthead">
         <Logo />
         <nav className="landing-nav">
+          <CameraLink />
           <button
             className="nav-join"
             aria-label="Manage starting roster"
@@ -252,7 +259,7 @@ function Landing() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              if (code.length === 5) location.assign(`/join/${code}`);
+              if (code.length === 5) location.assign(`/dev/join/${code}`);
             }}
           >
             <label className="sr-only" htmlFor="room-code">
@@ -444,13 +451,15 @@ function Join({ code, role }: { code: string; role: Role }) {
         <div className="join-art">
           <GameArt id="gratitude" accent="#d9b1a0" />
         </div>
-        <p className="eyebrow">ROOM {code}</p>
+        <p className="eyebrow">
+          {code === SHARED_PARTY_CODE ? "THE SHARED GATHERING" : `ROOM ${code}`}
+        </p>
         <h1>
           {role === "host" ? "Welcome back, host." : "Your people are here."}
         </h1>
         <p>
           {role === "host"
-            ? "Use the recovery key saved when you created this room."
+            ? "Use your saved private host recovery key."
             : "Grab a seat. Pick your name or introduce yourself."}
         </p>
         {error && <ErrorBox message={error} />}
@@ -702,7 +711,7 @@ function Roster({
             <button className="text-link" onClick={() => setShowKey(!showKey)}>
               {showKey ? "Hide recovery key" : "Save host recovery key"}
             </button>
-            {!room.demo && (
+            {!room.demo && room.code !== SHARED_PARTY_CODE && (
               <button
                 className="text-link"
                 onClick={() => {
@@ -834,7 +843,9 @@ function RoomPage({
       <div className="loading-page">
         <Logo />
         <div className="loading-ring" />
-        <h2>{error ? "Couldn’t open the room." : "Warming up the room…"}</h2>
+        <h2>
+          {error ? "Couldn’t open the gathering." : "Opening the gathering..."}
+        </h2>
         {error && (
           <>
             <ErrorBox message={error} />
@@ -853,17 +864,22 @@ function RoomPage({
       </div>
     );
   const host = role === "host",
-    joinUrl = `${location.origin}/join/${code}`,
+    shared = code === SHARED_PARTY_CODE,
+    dev = location.pathname.startsWith("/dev"),
+    joinUrl = shared
+      ? `${location.origin}/?as=join`
+      : `${location.origin}/dev/join/${code}`,
     selected = chosen ? meta(chosen) : null,
     Self = room.players.find((p) => p.id === room.selfId),
     Game = game ? gameViews[game.id] : null;
   return (
     <div
-      className={`site-shell room-shell role-${role} ${game?.id === "mafia" ? "is-mafia" : ""}`}
+      className={`site-shell room-shell role-${role} ${shared ? "shared-party" : ""} ${game?.id === "mafia" ? "is-mafia" : ""}`}
     >
       <header className="masthead">
         <Logo />
         <div className="room-header-actions">
+          <CameraLink />
           <span
             className={`connection-status ${connected ? "" : "disconnected"}`}
           >
@@ -871,12 +887,38 @@ function RoomPage({
             <span>{connected ? "All together" : "Reconnecting"}</span>
           </span>
           <span className="room-code-small">
-            ROOM <strong>{code}</strong>
+            {shared ? (
+              "OUR SHARED PARTY"
+            ) : room.demo ? (
+              "GUIDED DEMO"
+            ) : (
+              <>
+                ROOM <strong>{code}</strong>
+              </>
+            )}
           </span>
+          {shared && !host && (
+            <>
+              {role === "display" && (
+                <a className="button subtle" href="/?as=join">
+                  Join in
+                </a>
+              )}
+              <a className="text-link" href="/?as=host">
+                Host controls
+              </a>
+            </>
+          )}
           {host && (
             <a
               className="button subtle"
-              href={`/display/${code}`}
+              href={
+                dev
+                  ? `/dev/display/${code}`
+                  : shared
+                    ? "/tv"
+                    : `/demo-display/${code}`
+              }
               target="_blank"
               rel="noreferrer"
             >
@@ -918,7 +960,9 @@ function RoomPage({
               <p className="eyebrow">
                 {role === "player"
                   ? `WELCOME TO THE ROOM${Self ? `, ${Self.name.toUpperCase()}` : ""}`
-                  : "THE GATHERING · YOUR PRIVATE LOUNGE"}
+                  : shared
+                    ? "THE GATHERING · ONE PARTY, ALL OF US"
+                    : "THE GATHERING · YOUR PRIVATE LOUNGE"}
               </p>
               <h1>
                 Good company.
@@ -943,8 +987,13 @@ function RoomPage({
               <div>
                 <p className="eyebrow">PULL UP A PHONE</p>
                 <h3>Scan. Join. Play.</h3>
-                <span className="big-room-code">{code}</span>
-                <p>{location.host}/join</p>
+                <span className="big-room-code">
+                  {shared ? "Everyone's invited." : code}
+                </span>
+                <p>
+                  {location.host}
+                  {shared ? "/?as=join" : "/dev/join"}
+                </p>
                 <button
                   className="text-link"
                   onClick={() => void navigator.clipboard.writeText(joinUrl)}
@@ -956,6 +1005,16 @@ function RoomPage({
             </div>
           </section>
           <Roster room={room} send={send} />
+          {shared && (
+            <p className="shared-party-note">
+              This gathering is saved for everyone. Return to this app anytime;
+              there is no room to create or code to remember.{" "}
+              <a href="/demo" target="_blank" rel="noopener noreferrer">
+                Try a private Mafia practice demo
+              </a>
+              .
+            </p>
+          )}
           <section className="games-section">
             <div className="section-title">
               <div>
@@ -1452,11 +1511,12 @@ function Credits() {
     </div>
   );
 }
-export default function App() {
-  const parts = location.pathname.split("/").filter(Boolean),
+function DevelopmentApp() {
+  const parts = location.pathname.split("/").filter(Boolean).slice(1),
     role = parts[0],
     code = parts[1]?.toUpperCase();
   if (role === "credits") return <Credits />;
+  if (role === "camera") return <CameraPage brand={<Logo />} />;
   if (
     code &&
     /^[A-Z2-9]{5}$/.test(code) &&
@@ -1469,4 +1529,113 @@ export default function App() {
       />
     );
   return <Landing />;
+}
+function SharedRoot({ mode }: { mode?: string }) {
+  return (
+    <SharedParty
+      brand={<Logo />}
+      mode={mode}
+      room={(role, token) => (
+        <RoomPage code={SHARED_PARTY_CODE} role={role} token={token} />
+      )}
+      join={() => <Join code={SHARED_PARTY_CODE} role="player" />}
+    />
+  );
+}
+function PracticeDemo({
+  code,
+  display = false,
+}: {
+  code?: string;
+  display?: boolean;
+}) {
+  const [valid, setValid] = useState(false),
+    [error, setError] = useState("");
+  useEffect(() => {
+    let active = true;
+    if (!code) {
+      void createRoom([], true)
+        .then((result) => {
+          if (!active) return;
+          localStorage.setItem(
+            credentialKey("host", result.code),
+            result.token,
+          );
+          completeRoomCreation();
+          location.replace(`/demo/${result.code}`);
+        })
+        .catch((failure: unknown) => {
+          if (active)
+            setError(
+              failure instanceof Error
+                ? failure.message
+                : "The practice demo could not open.",
+            );
+        });
+    } else {
+      void api<RoomView>(`/api/rooms/${encodeURIComponent(code)}`)
+        .then((value) => {
+          if (!value.demo)
+            throw new Error(
+              "This is not a practice demo. Open the shared gathering instead.",
+            );
+          if (active) setValid(true);
+        })
+        .catch((failure: unknown) => {
+          if (active)
+            setError(
+              failure instanceof Error
+                ? failure.message
+                : "The practice demo could not open.",
+            );
+        });
+    }
+    return () => {
+      active = false;
+    };
+  }, [code]);
+  if (error)
+    return (
+      <div className="loading-page">
+        <Logo />
+        <p role="alert">{error}</p>
+        <a href="/">Back to the shared party</a>
+      </div>
+    );
+  if (!valid || !code)
+    return (
+      <div className="loading-page">
+        <Logo />
+        <h2>Opening your private practice demo...</h2>
+        <p>The real shared party stays unchanged.</p>
+      </div>
+    );
+  return <Join code={code} role={display ? "display" : "host"} />;
+}
+export default function App() {
+  const [section, code] = location.pathname.split("/").filter(Boolean);
+  if (section === "camera") return <CameraPage brand={<Logo />} />;
+  if (section === "credits") return <Credits />;
+  if (section === "dev")
+    return (
+      <DevelopmentOnly fallback={<SharedRoot />}>
+        <DevelopmentApp />
+      </DevelopmentOnly>
+    );
+  if (section === "demo") return <PracticeDemo code={code?.toUpperCase()} />;
+  if (section === "demo-display" && code)
+    return <PracticeDemo code={code.toUpperCase()} display />;
+  return (
+    <SharedRoot
+      mode={
+        section === "tv" || section === "display"
+          ? "watch"
+          : section === "join"
+            ? "join"
+            : section === "host"
+              ? "host"
+              : undefined
+      }
+    />
+  );
 }

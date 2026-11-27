@@ -6,6 +6,7 @@ import {
 } from "node:crypto";
 import { z } from "zod";
 import { meta } from "../shared/catalog";
+import { SHARED_PARTY_CODE } from "../shared/party";
 import {
   shuffle,
   type GameContext,
@@ -29,6 +30,7 @@ import {
 import { demoCharacters, stepDemoGame } from "../games/mafia/demo/server";
 
 export interface StoredRoom {
+  shared?: boolean;
   code: string;
   hostHash: string;
   playerHashes: Record<string, string>;
@@ -106,6 +108,7 @@ const gameSchema = z.object({
   used: z.array(z.string()),
 });
 const storedSchema = z.object({
+  shared: z.boolean().optional(),
   code: z.string().regex(/^[A-Z2-9]{5}$/),
   hostHash: z.string(),
   playerHashes: z.record(z.string(), z.string()),
@@ -180,6 +183,17 @@ export class RoomEngine {
   >();
   private queues = new Map<string, Promise<void>>();
   onChange: (code: string) => void = () => {};
+  async ensureSharedParty(names: string[], hostToken: string) {
+    const current = this.rooms.get(SHARED_PARTY_CODE);
+    if (current?.shared) {
+      if (current.hostHash !== hash(hostToken))
+        await this.mutate(SHARED_PARTY_CODE, (room) => {
+          room.hostHash = hash(hostToken);
+        });
+      return;
+    }
+    await this.createOnce(names, false, hostToken, false, true);
+  }
   constructor(
     private store: SnapshotStore,
     private games: Record<GameId, GameModule>,
@@ -418,6 +432,7 @@ export class RoomEngine {
     demo: boolean,
     secret: string,
     story?: boolean,
+    shared = false,
   ) {
     const roster = z
       .array(z.string().trim().min(1).max(28))
@@ -429,12 +444,15 @@ export class RoomEngine {
       throw new Error("Use distinct player names.");
     let code: string;
     do {
-      code = Array.from(
-        { length: 5 },
-        () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[randomInt(0, 32)],
-      ).join("");
-    } while (this.rooms.has(code));
+      code = shared
+        ? SHARED_PARTY_CODE
+        : Array.from(
+            { length: 5 },
+            () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[randomInt(0, 32)],
+          ).join("");
+    } while (!shared && (code === SHARED_PARTY_CODE || this.rooms.has(code)));
     const room: StoredRoom = {
+      ...(shared ? { shared: true } : {}),
       code,
       hostHash: hash(secret),
       playerHashes: {},
@@ -464,7 +482,7 @@ export class RoomEngine {
       paused: false,
       remaining: null,
       version: 1,
-      expiresAt: Date.now() + 48 * 3600000,
+      expiresAt: shared ? Number.MAX_SAFE_INTEGER : Date.now() + 48 * 3600000,
       error: null,
       recovery: null,
       used: {},

@@ -15,7 +15,7 @@ test("an original saved guest list picks up Nick for the next gathering", async 
     },
     { key: startingRosterKey, names: confirmedGuests.slice(0, -1) },
   );
-  await page.goto("/");
+  await page.goto("/dev");
   await page
     .getByRole("button", { name: "Manage starting roster", exact: true })
     .click();
@@ -37,7 +37,7 @@ test("an original saved guest list picks up Nick for the next gathering", async 
 test("the confirmed starting roster can be edited and remembered for new gatherings", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/dev");
   await page
     .getByRole("button", { name: "Manage starting roster", exact: true })
     .click();
@@ -84,7 +84,7 @@ test("a guided Mafia demo simulates private actions without changing the saved p
     ({ code, token }) => localStorage.setItem(`playroom:host:${code}`, token),
     created,
   );
-  await page.goto(`/host/${created.code}`);
+  await page.goto(`/dev/host/${created.code}`);
   const next = page.getByRole("button", {
     name: "Next demo scene",
     exact: true,

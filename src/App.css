@@ -1067,6 +1067,35 @@ footer a {
   letter-spacing: 1.7px;
   color: #9b866f;
 }
+.shared-party .room-code-small {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+}
+.shared-party .big-room-code {
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+}
+.shared-party-note {
+  color: #91806e;
+  font-size: 0.8rem;
+  line-height: 1.8;
+  margin: 20px 0;
+}
+@media (max-width: 700px) {
+  .shared-party .room-code-small {
+    display: none;
+  }
+  .shared-party .room-header-actions {
+    gap: 8px;
+  }
+  .shared-party .room-header-actions > .text-link {
+    font-size: 0.65rem;
+  }
+  .shared-party .room-header-actions > .button {
+    padding: 9px;
+    font-size: 0.7rem;
+  }
+}
 .room-code-small strong {
   font:
     17px/1.2 Georgia,

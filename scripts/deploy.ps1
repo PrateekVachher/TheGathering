@@ -6,7 +6,9 @@ param(
   [string]$SpeechEndpoint = '',
   [string]$SpeechResourceId = '',
   [string]$StoryEndpoint = '',
-  [string]$StoryModel = 'gpt-5.6-luna'
+  [string]$StoryModel = 'gpt-5.6-luna',
+  [string]$CameraManagementKeyHash = '',
+  [string]$CameraManagementKeyFile = ''
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -26,6 +28,7 @@ try {
   npm ci --omit=dev --ignore-scripts --os=linux --cpu=x64 --libc=glibc --prefix $stage
   if ($LASTEXITCODE -ne 0) { throw 'Production dependency restore failed.' }
   if(-not (Test-Path -LiteralPath (Join-Path $stage 'node_modules\@github\copilot-sdk-linux-x64\package.json'))){throw 'The Linux Copilot SDK runtime was not packaged.'}
+  if(-not (Test-Path -LiteralPath (Join-Path $stage 'node_modules\@img\sharp-linux-x64\package.json'))){throw 'The Linux photo preview runtime was not packaged.'}
   $archive = Join-Path $root ".deploy\playroom-$stamp.zip"
   Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $archive -CompressionLevel Fastest
   $groupExists=az group exists --subscription $Subscription --name $ResourceGroup --output tsv
@@ -34,7 +37,50 @@ try {
     az group create --subscription $Subscription --name $ResourceGroup --location $Location --tags application=thanksgiving-playroom | Out-Null
     if ($LASTEXITCODE -ne 0) { throw 'Resource group creation failed.' }
   }
+  if(-not $CameraManagementKeyFile){$CameraManagementKeyFile=Join-Path $root '.deploy\camera-management.json'}
+  $requestedCameraHash=$CameraManagementKeyHash
+  $remoteCameraHash=''
+  if($AppName){
+    $currentAppsJson=az webapp list --subscription $Subscription --resource-group $ResourceGroup --output json
+    if($LASTEXITCODE -ne 0){throw 'Could not verify existing management ownership.'}
+    if(($currentAppsJson | ConvertFrom-Json) | Where-Object {$_.name -eq $AppName}){
+      $remoteCameraHash=az webapp config appsettings list --subscription $Subscription --resource-group $ResourceGroup --name $AppName --query "[?name=='CAMERA_MANAGEMENT_KEY_HASH'].value | [0]" --output tsv
+      if($LASTEXITCODE -ne 0){throw 'Could not inspect the existing management setting.'}
+    }
+  }
+  $cameraKey=''
+  if(Test-Path -LiteralPath $CameraManagementKeyFile){
+    $savedCamera=Get-Content -LiteralPath $CameraManagementKeyFile -Raw | ConvertFrom-Json
+    if($AppName -and $savedCamera.appName -and $savedCamera.appName -ne $AppName){throw 'This camera management key belongs to a different app. Supply a separate -CameraManagementKeyFile.'}
+    $cameraKey=$savedCamera.key
+    if(-not $cameraKey -or $cameraKey.Length -lt 32){throw 'The saved camera management key is invalid.'}
+    $sha=[Security.Cryptography.SHA256]::Create()
+    try {$CameraManagementKeyHash=([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($cameraKey)))).Replace('-','').ToLowerInvariant()} finally {$sha.Dispose()}
+    if($requestedCameraHash -and $requestedCameraHash -ne $CameraManagementKeyHash){throw 'The supplied hash does not match the saved management key.'}
+  }
+  if($remoteCameraHash -and $CameraManagementKeyHash -and $remoteCameraHash -ne $CameraManagementKeyHash){throw 'The saved management key does not match this live app. Refusing to rotate ownership during deployment.'}
+  if(-not $CameraManagementKeyHash){
+    $appsJson=az webapp list --subscription $Subscription --resource-group $ResourceGroup --output json
+    if($LASTEXITCODE -ne 0){throw 'Could not verify existing camera ownership.'}
+    $apps=@($appsJson | ConvertFrom-Json)
+    if(-not $AppName -and $apps.Count){throw 'Supply -AppName when redeploying an existing resource group so its camera management key is preserved.'}
+    if($AppName -and ($apps | Where-Object {$_.name -eq $AppName})){
+      $CameraManagementKeyHash=az webapp config appsettings list --subscription $Subscription --resource-group $ResourceGroup --name $AppName --query "[?name=='CAMERA_MANAGEMENT_KEY_HASH'].value | [0]" --output tsv
+      if($LASTEXITCODE -ne 0){throw 'Could not read the existing camera ownership setting.'}
+    }
+    if(-not $CameraManagementKeyHash){
+      $random=New-Object byte[] 32
+      $rng=[Security.Cryptography.RandomNumberGenerator]::Create()
+      try {$rng.GetBytes($random)} finally {$rng.Dispose()}
+      $cameraKey=[Convert]::ToBase64String($random).TrimEnd('=').Replace('+','-').Replace('/','_')
+      $sha=[Security.Cryptography.SHA256]::Create()
+      try {$CameraManagementKeyHash=([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($cameraKey)))).Replace('-','').ToLowerInvariant()} finally {$sha.Dispose()}
+      @{key=$cameraKey;appName=$AppName} | ConvertTo-Json | Set-Content -LiteralPath $CameraManagementKeyFile
+    }
+  }
+  if($CameraManagementKeyHash -notmatch '^[a-f0-9]{64}$'){throw 'Supply a valid camera management SHA-256 hash.'}
   $parameters = @("location=$Location")
+  $parameters += "cameraManagementKeyHash=$CameraManagementKeyHash"
   $parameters += "speechEndpoint=$SpeechEndpoint"
   $parameters += "speechResourceId=$SpeechResourceId"
   $parameters += "storyEndpoint=$StoryEndpoint"
@@ -44,6 +90,9 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Azure deployment failed. Do not silently change region or tier.' }
   $outputs = $json | ConvertFrom-Json
   $name = $outputs.appName.value
+  if($cameraKey){
+    @{key=$cameraKey;appName=$name;managementUrl="$($outputs.appUrl.value)/camera#manage=$cameraKey";hostUrl="$($outputs.appUrl.value)/#manage=$cameraKey"} | ConvertTo-Json | Set-Content -LiteralPath $CameraManagementKeyFile
+  }
   if($SpeechResourceId){
     $principal=$outputs.principalId.value
     $roleJson=az role assignment list --subscription $Subscription --scope $SpeechResourceId --output json

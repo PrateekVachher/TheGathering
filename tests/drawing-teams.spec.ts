@@ -63,7 +63,7 @@ test("one device per team draws to side-by-side TV canvases and a teammate can t
       },
     );
     const controller = await phoneContext.newPage();
-    await controller.goto(`${base}/join/${created.code}`);
+    await controller.goto(`${base}/dev/join/${created.code}`);
     await expect(controller.locator(".room-shell")).toBeVisible({
       timeout: 30000,
     });
@@ -100,7 +100,7 @@ test("one device per team draws to side-by-side TV canvases and a teammate can t
       .toBe(2);
     await command("room.settings", { seconds: 0 });
     await command("room.start", { gameId: "drawing", rounds: 1 });
-    await page.goto(`/host/${created.code}`);
+    await page.goto(`/dev/host/${created.code}`);
     await page.getByRole("button", { name: "Let’s play", exact: true }).click();
     await expect.poll(() => room?.game?.phase).toBe("playing");
     await expect(first.locator(".ink-tools")).toBeVisible();
@@ -113,7 +113,7 @@ test("one device per team draws to side-by-side TV canvases and a teammate can t
       .toMatchObject([{ strokes: 1 }, { strokes: 1 }]);
     const tv = await context.newPage();
     await tv.setViewportSize({ width: 1920, height: 1080 });
-    await tv.goto(`/display/${created.code}`);
+    await tv.goto(`/dev/display/${created.code}`);
     const canvases = tv.locator(".drawing-tv-canvases canvas");
     await expect(canvases).toHaveCount(2);
     await expect

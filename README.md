@@ -1,23 +1,39 @@
 # The Gathering
 
-Seventeen original TV-and-phone party games plus a MusicQuizly launcher: host-managed names, balanced random teams, private controllers, recoverable rooms, and optional Azure neural speech.
+One permanent shared party with seventeen TV-and-phone games, a full-resolution shared camera, a MusicQuizly launcher, private controllers, and optional Azure neural speech.
 
 Live app: https://gathering-obrvwrogpvyda.azurewebsites.net
 
 ## Play
 
-1. Use **People** on the home page to edit the starting roster, then choose **Start a gathering** and save the private host recovery key. Choose your own name under **I'm playing as** before starting if you want to participate.
-2. Use **Randomize teams** for balanced teams. Open **TV** in a separate window on the television; extend the laptop display instead of mirroring private host controls.
-3. Friends scan the room QR code when a game needs phones and join immediately, without approval. They can claim an unclaimed existing name; an already connected phone identity cannot be taken over.
-4. Choose a game, timer, and round count. Pause, reveal, judge open answers, and return to the lounge as needed. Each tile explains its device requirements and rules.
+1. Open the app. Everyone sees the same saved gathering; there is no party to create or code to remember. Watch immediately, or choose **Join in** and pick your name for private phone controls.
+2. The owner opens the private host link from `.deploy\camera-management.json`, or chooses **Host controls** and enters a saved recovery key. That browser remembers host access. Choose your name under **I'm playing as** if you want to participate.
+3. Use **Randomize teams** for balanced teams. Open **TV** (`/tv`) in a separate window; extend the laptop display instead of mirroring private host controls. The invitation QR takes guests directly to name selection.
+4. Choose a game, timer, and round count. Host controls stay private. Guests join without approval but cannot take over an already claimed phone identity.
 
 **Draw Together** shows both canvases live, side by side on the TV. Only one drawing device is needed per team; other teammates can guess aloud without phones. Drawers are chosen from connected devices, and any teammate can select **Use this device to draw** to take over their team's existing canvas. Only the active drawer can edit; current and former drawers cannot submit phone guesses for that round. The secret prompt stays off the TV until reveal.
 
-A room code allows joining/display access, not host control. Player credentials survive browser refresh. Rooms expire after 48 hours. Host-led games do not require phones; drawing and telephone also provide paper modes.
+The gathering, roster, standings and saved player/host credentials survive refresh and restart. The shared party does not expire. Old isolated records remain internal compatibility/testing data and keep their old expiry. Host-led games do not require phones; drawing and telephone also provide paper modes.
+
+### Shared disposable camera
+
+Use **Camera** from the app header, or open `/camera`. It opens separately so the party stays open. Anyone who opens the app can view, take, upload and download photos; no game, name or account is required. Photos appear immediately in one global album and stay until the owner deletes them.
+
+**Take a photo** uses the phone's native camera; **Add photos** accepts original library files. The app preserves every uploaded original byte, resolution, format and embedded metadata. Only browsing previews are resized and cleaned. JPG, PNG, WebP, HEIC and AVIF files up to 100 MB each are accepted; a format without a usable preview still has its original download. Keep the camera tab open until saving finishes. Retry uses the same upload ID and cannot duplicate or overwrite a committed original.
+
+Download individual originals or the **whole-album ZIP**, including photos beyond the currently loaded gallery page. Both downloads stream without buffering the entire album in server memory. `X-Original-SHA256` on individual downloads identifies the original's checksum. Images are never sent to the story/AI service.
+
+Only the separate private management key can delete originals. `.deploy\camera-management.json` contains private host and photo-management links; keep it private and out of Git. The photo-management URL unlocks owner controls, individual deletion, unfinished-save/deletion cleanup and **Clear shared album**. A game-host recovery key alone does not grant photo deletion. The deployment script preserves existing ownership instead of generating a new key on every release.
+
+Photos use the existing storage account's private `camera-photos` container; the app exposes the public album, not anonymous Blob URLs. This is separate from old 48-hour game records. Original-file storage and transfers consume the existing account's storage/bandwidth; there is no new database or App Service.
+
+### Spelling Showdown
+
+The speller faces away from the TV. The TV and host display the word; the host selects the speller's team and taps **Correct spelling (+1)** or **Wrong spelling (0)**. Each decision scores once and reveals immediately. The next word waits in briefing so the next speller can get ready. Guest phones do not show the word before judging and cannot submit typed spellings. Pronunciation, definition and example-sentence controls remain available.
 
 **MusicQuizly** appears on the home and lounge game menus. It opens https://www.musicquizly.com/ in a separate tab for its song-guessing game. Create a room there, choose a playlist, and share its own join code. Its players, playback, settings, and scoring are managed by MusicQuizly, not synchronized with The Gathering. No song recordings are copied or rehosted here.
 
-The starting roster contains eight guests, including Nick. Previously saved copies of the original seven-person list pick up Nick once; separately customized lists and existing rooms are left unchanged. Edits are remembered on this browser for new gatherings, not stored in assistant memory. A host can also **Save as starting roster** from an existing gathering. There is no app-wide room-count limit; individual games still support up to twelve players.
+The shared party starts with eight guests, including Nick. Host roster edits are saved for everyone. Individual games support up to twelve named players; spectators and camera visitors do not need a player slot. The old browser starting-roster preferences remain available only in the isolated development interface.
 
 ### Buzz Battle
 
@@ -29,7 +45,7 @@ Keep the host console private: it has an optional spoiler answer key for judging
 
 ### Guided Mafia demo
 
-Choose **Try a guided Mafia demo** on the home page. It opens a separate room with seven clearly fictional simulated players, not the saved guest list. Enable sound, listen to the opening, then use **Next demo scene** to see real night actions, a save, investigation, discussion, votes, and a faction victory. **Preview a role** shows a selected simulated player's normal private view; **Reset demo** starts over. Live AI narration/effects use the same production pipeline. The demo never changes a real room or the browser's saved people.
+Choose **Try a private Mafia practice demo** in the shared lounge. It opens a separate, clearly labeled sandbox with seven fictional simulated players, not the shared guest list. Enable sound, listen to the opening, then use **Next demo scene** to see real night actions, a save, investigation, discussion, votes, and a faction victory. **Preview a role** shows a selected simulated player's normal private view; **Reset demo** starts over. Live AI narration/effects use the same production pipeline. The demo never changes a real room or the browser's saved people.
 
 Use Chrome or Edge for the TV's full layered soundscape. Phone controllers also support Safari. Browsers without Web Audio explicitly use narration-only audio rather than blocking gameplay or silently pretending to play effects.
 
@@ -72,7 +88,7 @@ Open the printed Vite URL. For a production build, run `npm run build`, then `np
 
 Local snapshots use ignored `.data` files; Azure uses private Blob storage. Interrupted normal rounds restart from their completed-score baseline. Mafia restores its original roles and committed actions.
 
-Room creation has a bounded request timeout and a browser-saved request credential. If a response is lost, Retry resumes the same room rather than creating a duplicate, even after a server restart.
+The permanent snapshot is stored at `app/shared-party.json` in the private room container, outside the old lifecycle policy's `rooms/` prefix. Host recovery is derived from the app management setting and never included in public bootstrap data. Local development generates a private `.data\camera-management.json` recovery file.
 
 Countdown updates are isolated from the game view, avoiding whole-game redraws on timer ticks. Duplicate commands and unchanged connection updates no longer cause redundant snapshot writes. A retry of an already committed action can be acknowledged during a later storage outage; genuinely failed game mutations still reject explicitly.
 
@@ -86,7 +102,9 @@ npm run build
 npx playwright install chromium webkit
 ```
 
-Start the production app in another terminal, then run `npm run test:e2e`. The browser suite covers desktop Chromium, mobile WebKit, all game views, QR joins/claims, host-led play, image reveal access, and twelve separate phone contexts. Screenshots/traces go to ignored `test-results`.
+For local acceptance tests, start the built server with `$env:NODE_ENV='test'; npm start`, then run `npm run test:e2e`. The normal `/` route tests the real permanent party; isolated game fixtures use `/dev`, which is disabled in production. This avoids parallel game tests changing the actual shared party. The suite covers Chromium/mobile WebKit, all games, reconnects, camera byte/ZIP integrity and host-only spelling. Screenshots/traces go to ignored `test-results`.
+
+Against a hosted app, use only `camera.spec.ts` and `shared-party.spec.ts`; do not run the isolated fixture suite against the real party. Set `PLAYROOM_CAMERA_MANAGEMENT_KEY` from the private management file to exercise owner controls and delete only the test's own photos/guest entry.
 
 Set `PLAYROOM_LIVE_AI=1` to opt into real paid Foundry story/speech checks. Standard tests and the guided-demo logic can run without cloud inference.
 
@@ -115,6 +133,7 @@ After confirming current pricing, quota, and permissions:
 .\scripts\deploy.ps1 `
   -Subscription 'YOUR-SUBSCRIPTION' `
   -ResourceGroup 'rg-thanksgiving-playroom' `
+  -AppName 'YOUR-APP-NAME' `
   -Location 'westus3' `
   -SpeechEndpoint $env:AZURE_SPEECH_ENDPOINT `
   -SpeechResourceId $env:AZURE_SPEECH_RESOURCE_ID `
@@ -122,9 +141,11 @@ After confirming current pricing, quota, and permissions:
   -StoryModel $env:AZURE_STORY_MODEL
 ```
 
-The script packages a production build and **Linux x64 SDK runtime** (even when launched on Windows), provisions the dedicated app, grants only its identity the required scoped speech/inference roles, and deploys a versioned ZIP. The actual hostname and deployment metadata are recorded in ignored `.deploy\deployment.json`. West US and West US 2 were quota-blocked for this subscription; West US 3 passed preflight and was selected under the approved US fallback.
+The script packages a production build, **Linux x64 SDK runtime and Sharp photo-preview runtime** (even when launched on Windows), provisions the dedicated app, grants only its identity the required scoped speech/inference roles, and deploys a versioned ZIP. The actual hostname and deployment metadata are recorded in ignored `.deploy\deployment.json`. West US and West US 2 were quota-blocked for this subscription; West US 3 passed preflight and was selected under the approved US fallback.
 
-Check `/health`, actual WebSocket transport, QR joins, audio/images, and gameplay. Restart the app and confirm the same room/host credential restores. Keep the prior ZIP for rollback; this Basic deployment does not rely on deployment slots. Scaling beyond one server process needs a shared coordinator and is outside this app's scope.
+The script also provisions the private photo container and `CAMERA_MANAGEMENT_KEY_HASH`. On a new deployment it generates a private management file; on redeployment it reuses the saved key or existing hash. The file's `hostUrl` unlocks private host controls; `managementUrl` unlocks photo deletion. Raw keys are never placed in the template, public app, or deployment metadata.
+
+Check `/health`, actual WebSocket transport, name joining, original/ZIP downloads, audio/images, and gameplay. Restart the app and confirm the same shared party and credentials restore. Keep the prior ZIP for rollback; this Basic deployment does not rely on deployment slots. Scaling beyond one server process needs a shared coordinator and is outside this app's scope.
 
 ### After the event
 

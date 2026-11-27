@@ -85,7 +85,7 @@ test("countdown ticks do not rerender the game and still track pause/resume", as
     await command("room.start", { gameId: "trivia", rounds: 1 });
     await command("begin");
     await page.clock.install();
-    await page.goto(`/host/${created.code}`);
+    await page.goto(`/dev/host/${created.code}`);
     await expect(page.locator(".game-surface.game-trivia")).toBeVisible();
     const timer = page.locator(".timer"),
       firstText = await timer.innerText();
@@ -149,8 +149,8 @@ test("Clues and Charades expose their host-only category controls before play", 
     display = await context.newPage();
   try {
     await expect.poll(() => socket.connected).toBe(true);
-    await page.goto(`/host/${created.code}`);
-    await display.goto(`/display/${created.code}`);
+    await page.goto(`/dev/host/${created.code}`);
+    await display.goto(`/dev/display/${created.code}`);
     for (const [gameId, label] of [
       ["clues", "Clue categories"],
       ["charades", "Acting categories"],

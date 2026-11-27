@@ -3,9 +3,51 @@ import { resolve } from "node:path";
 import { expect, it } from "vitest";
 import { module } from "./server";
 import { words } from "./content";
-import { act, host, player, quizContract } from "../trivia/test-kit";
+import { act, display, host, player } from "../trivia/test-kit";
 
-quizContract(module);
+it("shows the live word to the TV and host, not to the speller's phone before judging", () => {
+  const state = module.create(host, []);
+  expect(module.project(state, display).data.spellingWord).toBeUndefined();
+  act(module, state, "begin");
+  expect(module.project(state, display).data.spellingWord).toBe(
+    state.data.answer,
+  );
+  expect(module.project(state, host).data.spellingWord).toBe(state.data.answer);
+  expect(module.project(state, player(0)).data.spellingWord).toBeUndefined();
+  expect(() =>
+    act(
+      module,
+      state,
+      "submit",
+      { answer: state.data.answer, team: 0 },
+      player(0),
+    ),
+  ).toThrow(/host marks/);
+});
+it("lets only the host judge spoken attempts, awards once, then prepares a fresh word", () => {
+  const state = module.create(host, []);
+  state.rounds = 2;
+  act(module, state, "begin");
+  const word = state.data.itemId;
+  expect(() =>
+    act(module, state, "spoken", { team: 0, correct: true }, player(0)),
+  ).toThrow(/host/i);
+  act(module, state, "spoken", { team: 0, correct: true });
+  expect(state.phase).toBe("reveal");
+  expect(state.scores).toEqual({ "team:0": 1, "team:1": 0 });
+  expect(() =>
+    act(module, state, "spoken", { team: 0, correct: true }),
+  ).toThrow();
+  act(module, state, "next");
+  expect(state.phase).toBe("briefing");
+  expect(state.data.itemId).not.toBe(word);
+  act(module, state, "begin");
+  act(module, state, "spoken", { team: 1, correct: false });
+  expect(state.phase).toBe("reveal");
+  expect(state.scores).toEqual({ "team:0": 1, "team:1": 0 });
+  act(module, state, "next");
+  expect(state.phase).toBe("results");
+});
 it("packages opaque, nonempty WAV pronunciations and keeps answer text out of audio filenames and examples", () => {
   expect(words.length).toBeGreaterThanOrEqual(48);
   expect(new Set(words.map((word) => word.id)).size).toBe(words.length);
@@ -46,18 +88,17 @@ it("packages opaque, nonempty WAV pronunciations and keeps answer text out of au
     );
   }
 });
-it("allows host-only spoken judging without ever sending the spelling as fallback", () => {
+it("keeps pronunciation audio available alongside the visible TV word", () => {
   const state = module.create(host, []);
   act(module, state, "begin");
   expect(() =>
     act(module, state, "spoken", { team: 0, correct: true }, player(0)),
   ).toThrow(/host/);
   act(module, state, "spoken", { team: 0, correct: true });
-  expect(module.project(state, host).data.answer).toBeUndefined();
+  expect(module.project(state, host).data.answer).toBe(state.data.answer);
   expect(module.project(state, host).data.audioUrl).toMatch(
     /^\/audio\/spelling\/[a-f0-9]+\.wav$/,
   );
-  act(module, state, "timeout");
   act(module, state, "reveal");
   expect(state.scores["team:0"]).toBe(1);
   act(module, state, "reveal");

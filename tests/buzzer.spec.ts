@@ -61,7 +61,7 @@ test("multiple phone buzzers race, lock a team, rebound after -50 and score +100
         { code: created.code, token: identity.token },
       );
       const phone = await phoneContext.newPage();
-      await phone.goto(`${base}/join/${created.code}`);
+      await phone.goto(`${base}/dev/join/${created.code}`);
       phones.push({ page: phone, player });
     }
     await expect
@@ -69,7 +69,7 @@ test("multiple phone buzzers race, lock a team, rebound after -50 and score +100
       .toBe(3);
     await command("room.settings", { seconds: 0 });
     await command("room.start", { gameId: "buzzer", rounds: 2 });
-    await page.goto(`/host/${created.code}`);
+    await page.goto(`/dev/host/${created.code}`);
     await page.getByRole("button", { name: /Famous faces/ }).click();
     await expect.poll(() => room?.game?.data.selectedCategory).toBe("faces");
     await page.getByRole("button", { name: "Let’s play", exact: true }).click();
@@ -80,7 +80,7 @@ test("multiple phone buzzers race, lock a team, rebound after -50 and score +100
     expect((await page.request.get(`${photoUrl}-undealt`)).status()).toBe(404);
     const tv = await context.newPage();
     await tv.setViewportSize({ width: 1920, height: 1080 });
-    await tv.goto(`/display/${created.code}`);
+    await tv.goto(`/dev/display/${created.code}`);
     await expect(tv.locator(".buzz-question img")).toBeVisible();
     await expect(tv.locator(".buzz-answer-key")).toHaveCount(0);
     const publicRoom = (await (

@@ -97,7 +97,7 @@ async function mafiaRoom() {
 test("the illustrated lounge is responsive with house games and MusicQuizly", async ({
   page,
 }, info) => {
-  await page.goto("/");
+  await page.goto("/dev");
   await expect(
     page.getByRole("heading", { name: /Bring your people/ }),
   ).toBeVisible();
@@ -122,7 +122,7 @@ test("host can add names, form balanced teams, and play a whole phone-free game"
 }, info) => {
   const room = await post("/api/rooms", {});
   await credentials(context, room.code, room.token);
-  await page.goto(`/host/${room.code}`);
+  await page.goto(`/dev/host/${room.code}`);
   await expect(
     page.getByRole("heading", { name: /Good company/ }),
   ).toBeVisible();
@@ -179,7 +179,7 @@ test("QR phone join claims an existing player and restores that identity on refr
     host = await connect(room.code, room.token);
   try {
     await command(host, "room.add", { name: "Phone Guest" });
-    await page.goto(`/join/${room.code}`);
+    await page.goto(`/dev/join/${room.code}`);
     await page
       .getByLabel("Already on the list?")
       .selectOption({ label: "Phone Guest" });
@@ -228,7 +228,7 @@ test("all seventeen game views run on the TV; picture full images stay locked un
     }
     await command(host, "room.shuffle");
     await command(host, "room.settings", { seconds: 0 });
-    await page.goto(`/display/${room.code}`);
+    await page.goto(`/dev/display/${room.code}`);
     for (const gameId of [
       "feud",
       "trivia",
@@ -347,7 +347,7 @@ test("classic Mafia completes a private two-day game through the real room serve
     expect(Object.keys(complete.scores)).toHaveLength(4);
     expect((await state(f.room.code)).game?.data).not.toHaveProperty("own");
     await command(f.host, "next");
-    await page.goto(`/display/${f.room.code}`);
+    await page.goto(`/dev/display/${f.room.code}`);
     await expect(
       page.getByRole("heading", { name: "A little well-earned glory." }),
     ).toBeVisible();
@@ -370,7 +370,7 @@ test("live AI story and Feud play real Azure narration with original sound cues"
     await command(f.host, "room.hostPlayer", { playerId: first.id });
     await command(f.host, "room.start", { gameId: "mafia", rounds: 1 });
     await credentials(context, f.room.code, f.room.token);
-    await page.goto(`/host/${f.room.code}`);
+    await page.goto(`/dev/host/${f.room.code}`);
     await page
       .getByRole("textbox", { name: "Name in tonight’s story", exact: true })
       .fill("Captain Biscuit");
@@ -426,7 +426,7 @@ test("live AI story and Feud play real Azure narration with original sound cues"
     expect(ready.story?.setting?.location).toBe("Europa orbital station");
     expect(ready.story?.text).toMatch(/Europa/i);
     expect(ready.players.every((p) => !("profile" in p))).toBe(true);
-    await page.goto(`/display/${f.room.code}`);
+    await page.goto(`/dev/display/${f.room.code}`);
     await page.setViewportSize({ width: 1920, height: 1080 });
     await expect(
       page.getByText(ready.story!.text, { exact: true }),
@@ -562,7 +562,7 @@ test("twelve independent phone clients receive private controllers and complete 
       contexts.push(ctx);
       await credentials(ctx, room.code, join.token, "player");
       const phone = await ctx.newPage();
-      await phone.goto(`/join/${room.code}`);
+      await phone.goto(`/dev/join/${room.code}`);
       await expect(
         phone.getByRole("heading", { name: "Your choice" }),
       ).toBeVisible();
@@ -581,7 +581,7 @@ test("twelve independent phone clients receive private controllers and complete 
     await command(host, "reveal");
     await command(host, "next");
     expect(Object.keys((await state(room.code)).game!.scores)).toHaveLength(12);
-    await page.goto(`/display/${room.code}`);
+    await page.goto(`/dev/display/${room.code}`);
     await expect(
       page.getByRole("heading", { name: "A little well-earned glory." }),
     ).toBeVisible();
@@ -619,7 +619,7 @@ test("a phone reconnects to its original player and resynchronizes an offline ro
         }
       };
     });
-    await page.goto(`/join/${created.code}`);
+    await page.goto(`/dev/join/${created.code}`);
     await expect(
       page.getByRole("heading", { name: /Good company/ }),
     ).toBeVisible();

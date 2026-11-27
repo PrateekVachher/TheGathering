@@ -135,13 +135,13 @@ export const catalog: GameMeta[] = [
     description:
       "Friendly words, tricky letters, and absolutely no eliminations.",
     kind: "team",
-    devices: "Phones optional",
+    devices: "No phones needed · host judges",
     accent: "#d4b8db",
     icon: "letters",
     rules: [
-      "Listen to the word; ask for a repeat, definition, or example.",
-      "Teams write their spelling privately, or take turns spelling aloud.",
-      "Lock before revealing. Everyone stays in the game.",
+      "The speller faces away from the TV. Everyone else can see the word on the screen.",
+      "Listen to the pronunciation, definition or example, then spell the word aloud.",
+      "The host chooses the speller's team and taps Correct (+1) or Wrong (0). Rotate spellers; everyone stays in the game.",
     ],
   },
   {

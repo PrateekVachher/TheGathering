@@ -4,6 +4,10 @@ param speechEndpoint string = ''
 param speechResourceId string = ''
 param storyEndpoint string = ''
 param storyModel string = 'gpt-5.6-luna'
+@secure()
+@minLength(64)
+@maxLength(64)
+param cameraManagementKeyHash string
 var storageName = 'gather${uniqueString(resourceGroup().id)}'
 
 resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {
@@ -37,6 +41,11 @@ resource blobs 'Microsoft.Storage/storageAccounts/blobServices@2023-05-01' = {
 resource rooms 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' = {
   parent: blobs
   name: 'rooms'
+  properties: { publicAccess: 'None' }
+}
+resource cameraPhotos 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' = {
+  parent: blobs
+  name: 'camera-photos'
   properties: { publicAccess: 'None' }
 }
 resource expiry 'Microsoft.Storage/storageAccounts/managementPolicies@2023-05-01' = {
@@ -83,6 +92,7 @@ resource app 'Microsoft.Web/sites@2023-12-01' = {
         { name: 'AZURE_SPEECH_RESOURCE_ID', value: speechResourceId }
         { name: 'AZURE_STORY_ENDPOINT', value: storyEndpoint }
         { name: 'AZURE_STORY_MODEL', value: storyModel }
+        { name: 'CAMERA_MANAGEMENT_KEY_HASH', value: cameraManagementKeyHash }
         { name: 'AZURE_STORAGE_ACCOUNT_URL', value: storage.properties.primaryEndpoints.blob }
         { name: 'WEBSITE_RUN_FROM_PACKAGE', value: '1' }
         { name: 'SCM_DO_BUILD_DURING_DEPLOYMENT', value: 'false' }

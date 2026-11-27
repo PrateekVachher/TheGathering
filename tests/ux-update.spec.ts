@@ -60,8 +60,8 @@ test("Party Feud game master privately taps answers into the selected team banks
   try {
     await host.command("room.settings", { seconds: 0 });
     await host.command("room.start", { gameId: "feud", rounds: 1 });
-    await page.goto(`/host/${created.code}`);
-    await display.goto(`/display/${created.code}`);
+    await page.goto(`/dev/host/${created.code}`);
+    await display.goto(`/dev/display/${created.code}`);
     await expect(
       page.getByRole("radio", { name: /^Game master \(private answer key\)/ }),
     ).toBeChecked();
@@ -191,7 +191,7 @@ test("a lost creation response unlocks the button and reopens the same room on r
       await route.continue();
     }
   });
-  await page.goto("/");
+  await page.goto("/dev");
   await page
     .getByRole("button", { name: "Start a gathering", exact: true })
     .click();
@@ -202,7 +202,7 @@ test("a lost creation response unlocks the button and reopens the same room on r
   await page
     .getByRole("button", { name: "Start a gathering", exact: true })
     .click();
-  await expect(page).toHaveURL(new RegExp(`/host/${firstCode}$`));
+  await expect(page).toHaveURL(new RegExp(`/dev/host/${firstCode}$`));
   await expect(
     page.getByRole("heading", { name: /Good company/ }),
   ).toBeVisible();
@@ -241,8 +241,8 @@ test("Mafia stays light, uses one Azure voice, and moves audio ownership between
   });
   try {
     await page.emulateMedia({ colorScheme: "dark" });
-    await page.goto(`/host/${created.code}`);
-    await display.goto(`/display/${created.code}`);
+    await page.goto(`/dev/host/${created.code}`);
+    await display.goto(`/dev/display/${created.code}`);
     await expect(page.locator(".mafia-role-call")).toContainText(
       "privately check",
     );
@@ -336,8 +336,8 @@ test("celebrity Heads Up changes categories, hides the face from the guesser, an
   try {
     await host.command("room.settings", { seconds: 0 });
     await host.command("room.start", { gameId: "headsup", rounds: 1 });
-    await page.goto(`/host/${created.code}`);
-    await display.goto(`/display/${created.code}`);
+    await page.goto(`/dev/host/${created.code}`);
+    await display.goto(`/dev/display/${created.code}`);
     await page.getByRole("button", { name: /^General/ }).click();
     await expect(
       page.getByRole("button", { name: /^General/ }),

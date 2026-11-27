@@ -59,7 +59,7 @@ for (const config of [
       expect(
         await command("room.start", { gameId: config.id, rounds: 2 }),
       ).toMatchObject({ ok: true });
-      await page.goto(`/host/${created.code}`);
+      await page.goto(`/dev/host/${created.code}`);
       const categories = page.locator(`[aria-label="${config.group}"]`);
       await expect(
         categories.getByRole("button", {
