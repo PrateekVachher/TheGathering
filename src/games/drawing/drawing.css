@@ -1,0 +1,104 @@
+.drawing-game .drawing-progress {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.drawing-seat {
+  padding: 14px 18px;
+  border: 1px solid #e3d3bd;
+  border-radius: 12px;
+  background: #faf3e6;
+}
+.drawing-seat h3 {
+  margin: 8px 0;
+  font:
+    1.4rem Georgia,
+    serif;
+}
+.drawing-seat p {
+  font-size: 0.8rem;
+  margin: 6px 0;
+}
+.drawing-seat > strong {
+  font-size: 0.75rem;
+  color: #80694e;
+}
+.drawing-device-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 18px;
+  margin: 20px 0;
+  background: #edf3ee;
+  border: 1px solid #cadbce;
+  border-radius: 12px;
+}
+.drawing-device-switch > p {
+  flex: 1 1 240px;
+  margin: 0;
+  line-height: 1.6;
+}
+.drawing-device-switch > small {
+  flex-basis: 100%;
+  color: #667366;
+  line-height: 1.6;
+}
+.drawing-tv-canvases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 24px 0;
+}
+.drawing-team-canvas {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e3d3bd;
+  border-radius: 16px;
+  background: #fdf8ed;
+}
+.drawing-team-canvas > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.drawing-team-canvas h3 {
+  font:
+    clamp(1.2rem, 2.5vw, 2rem) Georgia,
+    serif;
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+.drawing-team-canvas header span {
+  font-size: 0.8rem;
+  color: #88745f;
+}
+.drawing-team-canvas header > strong {
+  font-size: 0.75rem;
+  color: #617657;
+}
+.role-display .drawing-tv-canvases .ink-board {
+  width: min(100%, max(240px, calc((100vh - 460px) * 4 / 3)));
+  margin-inline: auto;
+}
+.role-display .drawing-game > .game-panel {
+  padding: 22px 26px;
+}
+@media (max-width: 700px) {
+  .drawing-tv-canvases {
+    gap: 10px;
+  }
+  .drawing-team-canvas {
+    padding: 10px;
+  }
+  .role-player .drawing-tv-canvases,
+  .role-host .drawing-tv-canvases {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .drawing-seat {
+    padding: 12px;
+  }
+}

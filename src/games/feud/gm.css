@@ -1,0 +1,186 @@
+.feud-gm-mode,
+.feud-gm-private {
+  border: 1px solid #d6c9ad;
+  border-radius: 18px;
+  background: #fffaf0;
+  color: #29261e;
+  padding: clamp(16px, 3vw, 28px);
+  margin-block: 20px;
+}
+
+.feud-gm-mode legend,
+.feud-gm-teams legend {
+  font-weight: 750;
+}
+
+.feud-gm-mode label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  cursor: pointer;
+}
+
+.feud-gm-mode input {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  accent-color: #76520c;
+}
+
+.feud-gm-mode small,
+.feud-gm-label small {
+  display: block;
+  margin-top: 5px;
+  color: #655b44;
+}
+
+.feud-gm-banks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 18px;
+}
+
+.feud-gm-banks p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 16px;
+  border: 2px solid #d6c9ad;
+  border-radius: 14px;
+  background: #fffaf0;
+  color: #29261e;
+}
+
+.feud-gm-banks strong {
+  font-size: 1.65rem;
+}
+
+.feud-gm-banks .feud-gm-active {
+  border-color: #76520c;
+}
+
+.feud-gm-banner,
+.feud-gm-steal {
+  padding: 14px;
+  border-radius: 12px;
+  background: #f4e5bb;
+  color: #49370e;
+  line-height: 1.55;
+}
+
+.feud-gm-teams {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  border: 0;
+  padding: 8px 0;
+  margin-block: 18px;
+}
+
+.feud-gm-team,
+.feud-gm-strike {
+  min-height: 52px;
+  padding: 12px 20px;
+  border: 2px solid #c9b98e;
+  border-radius: 12px;
+  background: #fff;
+  color: #49370e;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.feud-gm-selected {
+  border-color: #76520c;
+  background: #76520c;
+  color: #fff;
+}
+
+.feud-gm-answers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin-block: 20px;
+}
+
+.feud-gm-answer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 92px;
+  height: 100%;
+  padding: 16px;
+  border: 2px solid #c9b98e;
+  border-radius: 14px;
+  background: #fff;
+  color: #29261e;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.feud-gm-number {
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f4e5bb;
+  color: #49370e;
+  font-weight: 750;
+}
+
+.feud-gm-label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.feud-gm-points {
+  font-size: 1.3rem;
+  white-space: nowrap;
+}
+
+.feud-gm-answer:disabled {
+  cursor: default;
+}
+
+.feud-gm-revealed {
+  background: #e9f1e5;
+  border-color: #6d8b63;
+}
+
+.feud-gm-strike {
+  border-color: #ad4533;
+  color: #8d291c;
+  background: #fff1ed;
+}
+
+.feud-gm-team:disabled,
+.feud-gm-strike:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.feud-gm-answer:focus-visible,
+.feud-gm-team:focus-visible,
+.feud-gm-strike:focus-visible,
+.feud-gm-mode input:focus-visible {
+  outline: 3px solid #245f9c;
+  outline-offset: 4px;
+}
+
+.feud-gm-rules {
+  color: #655b44;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}

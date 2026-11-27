@@ -1,0 +1,14 @@
+{
+  "intro": "Welcome to Midnight at the Manor. Behind every friendly face, a secret waits. Check your private role. Keep it close. Tonight, trust is the most dangerous thing in the room.",
+  "night": "Night falls over the manor. The village grows quiet. Keep your eyes on your own private screen. Some of your neighbors have plans.",
+  "mafia": "Mafia, look at your screen and choose your target. Everyone else, keep your eyes closed.",
+  "detective": "Detective, look at your screen and choose someone to investigate. Everyone else, keep your eyes closed.",
+  "doctor": "Doctor, look at your screen and choose someone to protect. Everyone else, keep your eyes closed.",
+  "dawn": "The first light reaches the manor. The night has kept its secrets. Look to the screen to discover who has returned.",
+  "discussion": "The village gathers. Listen closely. Ask your questions. A convincing story is not always a true one.",
+  "vote": "The time for whispers has passed. Cast your vote on your private screen. The village must decide.",
+  "day-result": "The votes are sealed. The village has made its choice. Look to the screen for the verdict.",
+  "village-win": "The last shadow has lifted from the manor. The village has found the Mafia. Tonight, your neighbors really are just your friends.",
+  "mafia-win": "The manor has fallen silent. The Mafia have taken control. Smile for your neighbors. Some of them played their part very well.",
+  "tie": "The village is divided. No one leaves tonight. But the shadows will return."
+}

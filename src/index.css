@@ -1,0 +1,129 @@
+@import url("/fonts/fonts.css");
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #352b33;
+  background: #f8f3e9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.55;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+button {
+  color: inherit;
+}
+button,
+input,
+textarea,
+select {
+  border-radius: 8px;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #d5ccbd;
+  background: #fffdf6;
+  padding: 12px 14px;
+  color: #392d36;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #6a394a;
+  outline: 2px solid #d6bdab;
+  outline-offset: 2px;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #b47947;
+  outline-offset: 4px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+h3 {
+  font-weight: 600;
+  line-height: 1.3;
+}
+em {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+svg {
+  flex-shrink: 0;
+}
+::selection {
+  background: #e2c29c;
+  color: #352b33;
+}
+html {
+  scroll-behavior: auto;
+}
+body:has(.modal-backdrop) {
+  overflow: hidden;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

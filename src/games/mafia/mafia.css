@@ -1,0 +1,1547 @@
+.mafia-game {
+  --mafia-ink: #514858;
+  --mafia-muted: #756879;
+  --mafia-gold: #a0444b;
+  --mafia-line: rgba(215, 187, 131, 0.19);
+  --mafia-surface: #fbf7ef;
+  --mafia-sky: #fbf7ef;
+  color: var(--mafia-ink);
+  background:
+    radial-gradient(ellipse at 7% 8%, #ece1d040, transparent 48%), #fbf7ef;
+  border: 1px solid var(--mafia-line);
+  border-radius: 22px;
+  padding: clamp(18px, 3.5vw, 48px);
+  overflow: hidden;
+  isolation: isolate;
+  font-family: inherit;
+}
+.mafia-game *,
+.mafia-game *::before,
+.mafia-game *::after {
+  box-sizing: border-box;
+}
+.mafia-game h2,
+.mafia-game h3,
+.mafia-game h4,
+.mafia-game p {
+  margin: 0;
+}
+.mafia-game h2,
+.mafia-stage-copy h3,
+.mafia-sealed-card h4,
+.mafia-role-heading h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+.mafia-game p {
+  line-height: 1.7;
+}
+.mafia-game button {
+  font: inherit;
+}
+.mafia-game button:focus-visible,
+.mafia-game summary:focus-visible {
+  outline: 3px solid #e8d9ae;
+  outline-offset: 4px;
+}
+.mafia-eyebrow {
+  display: block;
+  color: var(--mafia-gold);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+.mafia-masthead {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  text-align: center;
+  padding-bottom: 32px;
+}
+.mafia-masthead > div {
+  flex-shrink: 0;
+}
+.mafia-masthead-rule {
+  height: 1px;
+  background: var(--mafia-line);
+  flex: 1;
+  position: relative;
+}
+.mafia-masthead-rule::after {
+  content: "◇";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  color: var(--mafia-gold);
+  font-size: 13px;
+  background: #fbf7ef;
+  padding: 0 8px;
+}
+.mafia-masthead h2 {
+  font-size: clamp(1.6rem, 3.4vw, 2.8rem);
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: #514858;
+  margin-top: 6px;
+}
+.mafia-masthead h2 em {
+  color: #8b6636;
+  font-size: 0.7em;
+}
+.mafia-world-editor,
+.mafia-world-summary {
+  border: 1px solid #dfd4cc;
+  border-radius: 15px;
+  background: #fffdf8;
+  padding: clamp(16px, 2.5vw, 26px);
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+.mafia-world-editor > summary {
+  cursor: pointer;
+  color: var(--mafia-ink);
+}
+.mafia-world-editor > summary > span {
+  display: inline-block;
+  margin: 4px 16px 4px 0;
+  vertical-align: middle;
+}
+.mafia-world-editor > summary > span:last-child,
+.mafia-world-editor > p,
+.mafia-world-actions > span {
+  color: var(--mafia-muted);
+  font-size: 0.8rem;
+}
+.mafia-world-editor > p {
+  margin-top: 16px;
+}
+.mafia-world-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+.mafia-world-details,
+.mafia-world-actions {
+  grid-column: 1 / -1;
+}
+.mafia-world-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.mafia-world-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 20px;
+}
+.mafia-world-summary > p {
+  flex-basis: 100%;
+}
+.mafia-stage {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.95fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 60px);
+  padding: 22px 0 30px;
+}
+.mafia-stage-copy h3 {
+  font-size: clamp(2rem, 3.7vw, 3.6rem);
+  line-height: 1.1;
+  max-width: 13em;
+  letter-spacing: -0.025em;
+  margin: 20px 0;
+  text-wrap: balance;
+}
+.mafia-scene-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  color: #8b6636;
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.8;
+}
+.mafia-meta-divider {
+  color: #756879;
+  padding: 0 2px;
+}
+.mafia-live-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--mafia-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 13px #d7bb8360;
+}
+.mafia-announcement {
+  color: #756879;
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  max-width: 46em;
+}
+.mafia-manor {
+  min-height: 250px;
+  aspect-ratio: 1.5;
+  position: relative;
+  border-bottom: 1px solid var(--mafia-line);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 58% 20%, #47516f27, transparent 60%);
+}
+.mafia-moon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #dcdac6;
+  position: absolute;
+  top: 8%;
+  right: 20%;
+  box-shadow:
+    0 0 70px 20px #dddccc0a,
+    inset -12px -4px 0 #bebead;
+}
+.mafia-star {
+  position: absolute;
+  color: #8b6636;
+}
+.mafia-star-one {
+  top: 15%;
+  left: 19%;
+  font-size: 13px;
+}
+.mafia-star-two {
+  top: 35%;
+  left: 7%;
+  font-size: 9px;
+  opacity: 0.65;
+}
+.mafia-manor-art {
+  position: absolute;
+  inset: auto 0 6%;
+  width: 100%;
+}
+.mafia-hill {
+  fill: #202a3a;
+}
+.mafia-distant {
+  fill: #1d2737;
+}
+.mafia-building {
+  fill: #151c2a;
+  stroke: #778097;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.mafia-roof {
+  stroke: #b1aa94;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mafia-trim {
+  stroke: #646a7d;
+  stroke-width: 1.3;
+}
+.mafia-door {
+  fill: #b6996350;
+  stroke: #a49b81;
+}
+.mafia-windows {
+  fill: #e2bc73;
+  opacity: 0.86;
+}
+.mafia-window-trim {
+  stroke: #242a37;
+  stroke-width: 2;
+}
+.mafia-path {
+  fill: #b6a58212;
+}
+.mafia-gate {
+  stroke: #687082;
+  stroke-width: 1.6;
+}
+.mafia-estate-label {
+  position: absolute;
+  bottom: 1%;
+  width: 100%;
+  text-align: center;
+  color: #756879;
+  font-size: 0.52rem;
+  letter-spacing: 0.32em;
+}
+.mafia-day {
+  --mafia-sky: #fbf7ef;
+  background:
+    radial-gradient(ellipse at 0 0, #9e8d5f17, transparent 60%), #fbf7ef;
+}
+.mafia-day .mafia-moon {
+  background: #ddcda0;
+  box-shadow: 0 0 90px 30px #dac69b10;
+  opacity: 0.8;
+}
+.mafia-day .mafia-manor {
+  background: radial-gradient(ellipse at 60% 0, #99896629, transparent 70%);
+}
+.mafia-day .mafia-star {
+  opacity: 0.15;
+}
+.mafia-day .mafia-building {
+  fill: #29303b;
+}
+.mafia-day .mafia-windows {
+  fill: #c5b38a;
+  opacity: 0.5;
+}
+.mafia-stage-rail {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  margin: 27px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--mafia-line);
+}
+.mafia-stage-rail li {
+  color: #555783;
+  font-size: 0.63rem;
+  line-height: 1.6;
+}
+.mafia-stage-rail li > span {
+  display: block;
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+  opacity: 0.7;
+}
+.mafia-stage-rail .mafia-rail-active {
+  color: #a0444b;
+}
+.mafia-progress-panel {
+  border: 1px solid var(--mafia-line);
+  background: #baa38303;
+  padding: 20px 24px;
+  border-radius: 10px;
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  margin: 3px 0 25px;
+}
+.mafia-progress-copy {
+  flex: 1;
+}
+.mafia-progress-copy > strong {
+  display: block;
+  font-size: 0.91rem;
+  font-weight: 500;
+  margin-top: 3px;
+}
+.mafia-progress-copy > p {
+  font-size: 0.8rem;
+  color: #8b6636;
+  margin-top: 6px;
+}
+.mafia-progress-track {
+  flex: 0 0 160px;
+  height: 4px;
+  background: #baa38312;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.mafia-progress-track > span {
+  display: block;
+  height: 100%;
+  background: var(--mafia-gold);
+  transition: width 0.3s ease;
+}
+.mafia-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+  align-items: start;
+}
+.mafia-main-with-private {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.mafia-roster-panel,
+.mafia-private-panel,
+.mafia-ballot,
+.mafia-briefing {
+  padding: clamp(20px, 2.5vw, 30px);
+  background: #ece1d0a6;
+  border: 1px solid var(--mafia-line);
+  border-radius: 12px;
+}
+.mafia-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.mafia-section-heading h3,
+.mafia-private-topline h3 {
+  color: #514858;
+  font-size: 1.06rem;
+  font-weight: 500;
+  margin-top: 5px;
+}
+.mafia-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  border: 1px solid #ad967755;
+  border-radius: 30px;
+  padding: 5px 9px;
+  color: #756879;
+  background: #b3c59708;
+  font-size: 0.62rem;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.mafia-badge-fallen {
+  color: #756879;
+  background: #a79db009;
+  border-color: #ad967755;
+}
+.mafia-roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+  gap: 0 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.mafia-guest {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #ad967755;
+  min-width: 0;
+}
+.mafia-avatar {
+  width: 37px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid #ad967755;
+  background: #e0d9b806;
+  color: #8b6636;
+  font-size: 0.69rem;
+  font-weight: 600;
+  border-radius: 18px 18px 5px 5px;
+}
+.mafia-guest-name {
+  flex: 1;
+  min-width: 0;
+}
+.mafia-guest-name strong {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.mafia-guest-name small {
+  display: block;
+  color: #555783;
+  font-size: 0.64rem;
+  margin-top: 3px;
+  line-height: 1.5;
+}
+.mafia-guest-fallen .mafia-avatar {
+  opacity: 0.55;
+}
+.mafia-guest-fallen .mafia-guest-name {
+  color: #756879;
+}
+.mafia-guest-winner .mafia-badge {
+  color: #8b6636;
+  border-color: #ad967755;
+  background: #ddbf7810;
+}
+.mafia-fine-print {
+  display: block;
+  color: #756879;
+  font-size: 0.71rem;
+  line-height: 1.65;
+}
+.mafia-roster-panel > .mafia-fine-print {
+  margin-top: 18px;
+}
+.mafia-private-panel {
+  background: linear-gradient(155deg, #ece1d060, #fbf7ef);
+  border-color: #ad967755;
+}
+.mafia-private-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 22px;
+}
+.mafia-private-topline .mafia-button {
+  font-size: 0.68rem;
+  padding: 10px 12px;
+  min-height: 40px;
+}
+.mafia-button {
+  border: 1px solid #ad967755;
+  border-radius: 6px;
+  padding: 13px 20px;
+  min-height: 46px;
+  font-size: 0.81rem;
+  line-height: 1.5;
+  cursor: pointer;
+  color: #514858;
+  background: #e0c89408;
+  font-weight: 600;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.15s;
+}
+.mafia-button:not(:disabled):hover {
+  background: #e0c89418;
+  border-color: #d8be85;
+}
+.mafia-button:not(:disabled):active {
+  transform: translateY(1px);
+}
+.mafia-button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.mafia-button-primary {
+  color: #201d16;
+  background: #d7bb83;
+  border-color: #d7bb83;
+}
+.mafia-button-primary:not(:disabled):hover {
+  background: #edcf94;
+  border-color: #edcf94;
+}
+.mafia-button-quiet {
+  border-color: transparent;
+  background: transparent;
+  color: #756879;
+}
+.mafia-button-outline {
+  font-size: 0.73rem;
+  color: #756879;
+  border-color: #ad967755;
+}
+.mafia-sealed-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: 35px 20px;
+  border: 1px dashed #ad967755;
+  border-radius: 7px;
+  text-align: center;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 13px,
+    #d7bb8303 13px,
+    #d7bb8303 14px
+  );
+}
+.mafia-wax-seal {
+  display: grid;
+  place-items: center;
+  height: 60px;
+  width: 60px;
+  border: 1px solid #a48a61;
+  border-radius: 50%;
+  color: #a0444b;
+  background: radial-gradient(circle, #fbf7ef, #fbf7ef);
+  box-shadow:
+    0 0 0 5px #a48a610c,
+    inset 0 0 0 5px #292422;
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+}
+.mafia-sealed-card h4 {
+  font-size: 1.7rem;
+  margin-top: 22px;
+}
+.mafia-sealed-card p {
+  color: #756879;
+  font-size: 0.83rem;
+  max-width: 28em;
+  margin: 12px auto;
+}
+.mafia-sealed-card .mafia-fine-print {
+  max-width: 32em;
+  font-size: 0.65rem;
+}
+.mafia-role-heading {
+  display: flex;
+  gap: 17px;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--mafia-line);
+}
+.mafia-role-seal {
+  width: 65px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ad967759;
+  border-radius: 35px 35px 5px 5px;
+  color: #a0444b;
+  font-family: Georgia, serif;
+  font-size: 2.6rem;
+  background: #d4b67c08;
+  flex-shrink: 0;
+}
+.mafia-role-heading h3 {
+  font-size: 2.2rem;
+  margin: 3px 0 9px;
+}
+.mafia-role-mafia .mafia-role-seal {
+  color: #a0444b;
+  border-color: #ad967755;
+  background: #c47f7a08;
+}
+.mafia-role-detective .mafia-role-seal {
+  color: #555783;
+  border-color: #ad967755;
+}
+.mafia-role-doctor .mafia-role-seal {
+  color: #756879;
+  border-color: #ad967755;
+}
+.mafia-role-description {
+  color: #756879;
+  font-size: 0.85rem;
+  margin-top: 22px !important;
+}
+.mafia-objective {
+  color: #8b6636;
+  font-size: 0.76rem;
+  margin-top: 12px !important;
+}
+.mafia-confidants {
+  border-left: 2px solid #bb807e;
+  margin-top: 22px;
+  padding: 4px 14px;
+}
+.mafia-confidants h4 {
+  font-size: 0.68rem;
+  color: #756879;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 500;
+}
+.mafia-confidants p {
+  font-size: 0.9rem;
+  margin-top: 5px;
+  color: #514858;
+}
+.mafia-private-wait {
+  margin-top: 24px;
+  padding: 18px;
+  background: #baa38304;
+  border-radius: 6px;
+  color: #756879;
+  font-size: 0.81rem;
+  line-height: 1.7;
+}
+.mafia-action {
+  margin-top: 25px;
+  border-top: 1px solid var(--mafia-line);
+  padding-top: 24px;
+}
+.mafia-action h4 {
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin: 7px 0 11px;
+}
+.mafia-action > p {
+  font-size: 0.79rem;
+  color: #756879;
+}
+.mafia-action .mafia-action-note {
+  color: #8b6636;
+  margin-top: 12px;
+  font-size: 0.73rem;
+}
+.mafia-targets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 20px 0;
+}
+.mafia-target {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #ad967755;
+  border-radius: 7px;
+  min-height: 68px;
+  padding: 11px;
+  background: #baa38303;
+  text-align: left;
+  color: #514858;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.mafia-target:not(:disabled):hover {
+  border-color: #ad9677a0;
+  background: #ddc48a08;
+}
+.mafia-target > span:nth-child(2) {
+  flex: 1;
+  font-size: 0.81rem;
+  overflow-wrap: anywhere;
+}
+.mafia-target small {
+  display: block;
+  color: #8b6636;
+  font-size: 0.61rem;
+  margin-top: 3px;
+}
+.mafia-target .mafia-avatar {
+  height: 31px;
+  width: 29px;
+  font-size: 0.6rem;
+}
+.mafia-target-check {
+  color: #756879;
+  font-weight: 400;
+  font-size: 1rem;
+}
+.mafia-target-selected {
+  border-color: #d6bd85;
+  background: #d6bd8510;
+}
+.mafia-target-selected .mafia-target-check {
+  color: #a0444b;
+}
+.mafia-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.mafia-action-buttons .mafia-button-primary {
+  flex: 1;
+}
+.mafia-action > .mafia-fine-print {
+  font-size: 0.65rem;
+  margin-top: 13px;
+}
+.mafia-locked-decision {
+  display: flex;
+  gap: 13px;
+  padding: 20px;
+  margin-top: 25px;
+  background: #a8c0aa0b;
+  border: 1px solid #ad967755;
+  border-radius: 7px;
+}
+.mafia-locked-decision > span {
+  color: #756879;
+  font-size: 1.2rem;
+}
+.mafia-locked-decision strong {
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: #514858;
+}
+.mafia-locked-decision p {
+  color: #756879;
+  font-size: 0.75rem;
+  margin-top: 5px;
+}
+.mafia-casebook {
+  margin-top: 25px;
+  border-top: 1px solid #ad967755;
+  padding-top: 22px;
+}
+.mafia-casebook h4 {
+  color: #555783;
+  font-size: 0.77rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+.mafia-casebook > p {
+  color: #756879;
+  font-size: 0.76rem;
+  margin-top: 14px;
+}
+.mafia-casebook ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+.mafia-casebook li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ad967755;
+  font-size: 0.75rem;
+}
+.mafia-case-day {
+  color: #555783;
+  font-size: 0.66rem;
+}
+.mafia-casebook li strong {
+  flex: 1;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.mafia-verdict {
+  color: #756879;
+  font-size: 0.66rem;
+}
+.mafia-verdict-danger {
+  color: #a0444b;
+}
+.mafia-rule-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px 35px;
+}
+.mafia-rule {
+  position: relative;
+  padding-left: 37px;
+}
+.mafia-rule-number {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  color: #a0444b;
+  font-size: 0.75rem;
+  font-family: Georgia, serif;
+}
+.mafia-rule h4 {
+  font-family: Georgia, serif;
+  font-size: 1.16rem;
+  font-weight: 400;
+  color: #514858;
+  margin-bottom: 10px;
+}
+.mafia-rule p {
+  color: #756879;
+  font-size: 0.79rem;
+}
+.mafia-rule p + p {
+  margin-top: 9px;
+}
+.mafia-rule-wide {
+  grid-column: 1 / -1;
+  padding-top: 22px;
+  border-top: 1px solid var(--mafia-line);
+}
+.mafia-rule-wide .mafia-rule-number {
+  top: 25px;
+}
+.mafia-host-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 35px;
+  padding: 27px 0;
+  border-top: 1px solid var(--mafia-line);
+  border-bottom: 1px solid var(--mafia-line);
+  margin-top: 28px;
+}
+.mafia-host-controls > div:first-child {
+  max-width: 35em;
+}
+.mafia-host-controls h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 5px 0 8px;
+}
+.mafia-host-controls p {
+  font-size: 0.75rem;
+  color: #555783;
+}
+.mafia-host-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+  width: min(100%, 310px);
+}
+.mafia-status-note {
+  padding: 15px 20px;
+  border: 1px solid var(--mafia-line);
+  background: #d5bf8d09;
+  border-radius: 7px;
+  font-size: 0.82rem;
+  color: #8b6636;
+  margin: 15px 0 !important;
+}
+.mafia-ballot {
+  margin-top: 25px;
+}
+.mafia-tally-row {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 0.85rem;
+}
+.mafia-tally-row > strong {
+  font-weight: 500;
+  width: 20%;
+  min-width: 90px;
+  overflow-wrap: anywhere;
+}
+.mafia-tally-row > span {
+  min-width: 20px;
+  text-align: right;
+  color: #8b6636;
+}
+.mafia-tally-track {
+  height: 7px;
+  border-radius: 5px;
+  background: #baa38308;
+  flex: 1;
+  overflow: hidden;
+}
+.mafia-tally-track > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #8b7854, #ddc494);
+}
+.mafia-chronicle {
+  margin-top: 27px;
+  border: 1px solid #ad967755;
+  border-radius: 8px;
+  padding: 18px 22px;
+}
+.mafia-chronicle summary {
+  cursor: pointer;
+  font-family: Georgia, serif;
+  color: #756879;
+  font-size: 0.95rem;
+}
+.mafia-chronicle summary > span {
+  float: right;
+  color: #555783;
+  font-size: 0.68rem;
+  font-family: sans-serif;
+  padding-top: 3px;
+}
+.mafia-chronicle ol {
+  list-style: none;
+  margin: 17px 0 0;
+  padding: 0;
+  max-height: 340px;
+  overflow: auto;
+}
+.mafia-chronicle li {
+  display: flex;
+  gap: 20px;
+  border-top: 1px solid #ad967755;
+  padding: 13px 0;
+}
+.mafia-chronicle li > span {
+  flex: 0 0 45px;
+  font-size: 0.67rem;
+  color: #8b6636;
+  line-height: 1.8;
+}
+.mafia-chronicle li > p {
+  font-size: 0.76rem;
+  color: #756879;
+}
+.mafia-footer {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding-top: 30px;
+  color: #756879;
+  font-size: 0.62rem;
+  letter-spacing: 0.07em;
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+.mafia-footer-diamond {
+  color: #a0444b;
+  font-style: normal;
+}
+.mafia-finished .mafia-stage-copy h3 {
+  color: #8b6636;
+}
+.mafia-display .mafia-stage {
+  grid-template-columns: 1fr 1.15fr;
+}
+.mafia-display .mafia-stage-copy h3 {
+  font-size: clamp(2.4rem, 4.8vw, 5rem);
+}
+.mafia-display .mafia-announcement {
+  font-size: clamp(1.1rem, 1.7vw, 1.65rem);
+}
+.mafia-display .mafia-guest-name strong {
+  font-size: 1.08rem;
+}
+.mafia-display .mafia-guest-name small {
+  font-size: 0.76rem;
+}
+.mafia-display .mafia-badge {
+  font-size: 0.76rem;
+}
+.mafia-display .mafia-roster {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.mafia-display .mafia-guest {
+  padding: 18px 0;
+}
+.mafia-display .mafia-progress-copy > strong {
+  font-size: 1.1rem;
+}
+.mafia-built-in-story {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0 20px;
+  color: #756879;
+}
+.mafia-built-in-story > span {
+  color: var(--mafia-gold);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.mafia-built-in-story > p {
+  font-size: 0.75rem;
+  max-width: 90ch;
+}
+.mafia-story-scene {
+  position: relative;
+  border: 1px solid #ad967755;
+  border-radius: 12px;
+  padding: clamp(22px, 3.2vw, 40px);
+  margin: 0 0 24px;
+  background:
+    radial-gradient(ellipse at 2% 0, #a9884c16, transparent 70%),
+    linear-gradient(120deg, #fbf7ef, #fbf7ef);
+}
+.mafia-story-scene::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid #ad967755;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.mafia-story-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  position: relative;
+}
+.mafia-atmosphere-badge {
+  gap: 6px;
+  border-color: #ad967755;
+  color: #555783;
+  background: #b3bde109;
+  white-space: normal;
+}
+.mafia-story-content h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #8b6636;
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.25;
+  text-wrap: balance;
+  margin: 15px 0 16px;
+}
+.mafia-story-prose {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
+  color: #756879;
+  line-height: 1.85 !important;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  max-width: 95ch;
+}
+.mafia-story-status {
+  color: #756879;
+  font-size: 0.85rem;
+  max-width: 75ch;
+}
+.mafia-story-credit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  border-top: 1px solid #ad967755;
+  padding-top: 17px;
+  margin-top: 25px;
+  color: #555783;
+  font-size: 0.65rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.mafia-story-credit > span {
+  min-width: 0;
+}
+.mafia-story-recovery {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  position: relative;
+}
+.mafia-profile-card {
+  border: 1px solid #ad967755;
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 25px;
+  background: linear-gradient(110deg, #ece1d060, #fbf7ef);
+}
+.mafia-profile-card > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.mafia-profile-card > summary::-webkit-details-marker {
+  display: none;
+}
+.mafia-profile-card > summary::after {
+  content: "+";
+  color: #8b6636;
+  font-size: 1.4rem;
+  font-weight: 300;
+}
+.mafia-profile-card[open] > summary::after {
+  content: "−";
+}
+.mafia-profile-card > summary > span:first-child {
+  flex: 1;
+}
+.mafia-profile-title {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #514858;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  margin-top: 5px;
+}
+.mafia-profile-summary {
+  display: block;
+  color: #756879;
+  font-size: 0.72rem;
+  line-height: 1.7;
+  margin-top: 4px;
+}
+.mafia-profile-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  border-top: 1px solid #ad967755;
+  margin-top: 22px;
+  padding-top: 20px;
+}
+.mafia-profile-privacy,
+.mafia-profile-wide,
+.mafia-profile-consent,
+.mafia-profile-actions,
+.mafia-profile-feedback,
+.mafia-profile-notice {
+  grid-column: 1 / -1;
+}
+.mafia-profile-privacy {
+  color: #756879;
+  font-size: 0.79rem;
+  max-width: 95ch;
+}
+.mafia-profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #514858;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.mafia-profile-field input,
+.mafia-profile-field textarea {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 13px 15px;
+  border: 1px solid #ad967755;
+  border-radius: 6px;
+  background: #ece1d0a6;
+  color: #514858;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  box-shadow: none;
+}
+.mafia-profile-field textarea {
+  resize: vertical;
+  min-height: 86px;
+}
+.mafia-profile-field input::placeholder,
+.mafia-profile-field textarea::placeholder {
+  color: #555783;
+}
+.mafia-profile-field input:focus-visible,
+.mafia-profile-field textarea:focus-visible,
+.mafia-profile-consent input:focus-visible {
+  outline: 2px solid #e8d9ae;
+  outline-offset: 3px;
+  border-color: #d6bd85;
+}
+.mafia-profile-field > small {
+  color: #555783;
+  font-size: 0.69rem;
+}
+.mafia-profile-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #ad967755;
+  border-radius: 6px;
+  background: #d4ba8106;
+  color: #8b6636;
+  cursor: pointer;
+  font-size: 0.81rem;
+  line-height: 1.65;
+}
+.mafia-profile-consent input {
+  width: 19px;
+  height: 19px;
+  min-height: 19px;
+  flex: 0 0 19px;
+  margin: 1px 0 0;
+  accent-color: var(--mafia-gold);
+}
+.mafia-profile-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.mafia-profile-notice {
+  color: #a0444b;
+  font-size: 0.74rem;
+}
+.mafia-profile-feedback {
+  color: #555783;
+  font-size: 0.7rem;
+}
+.mafia-story-director {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 24px;
+  margin-top: 24px;
+  border: 1px solid #ad967755;
+  border-radius: 10px;
+  background: #8496cb06;
+}
+.mafia-story-director h3 {
+  color: #514858;
+  font-weight: 500;
+  font-size: 0.94rem;
+  margin: 6px 0 9px;
+}
+.mafia-story-director p {
+  color: #555783;
+  font-size: 0.75rem;
+  max-width: 70ch;
+}
+.mafia-story-director-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 0 0 260px;
+}
+.mafia-story-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border: none;
+  background: transparent;
+  color: #514858;
+  min-height: 44px;
+  cursor: pointer;
+  text-align: left;
+}
+.mafia-story-switch > span:first-child {
+  font-size: 0.81rem;
+  flex: 1;
+}
+.mafia-switch-state {
+  width: 20px;
+  color: #555783;
+  font-size: 0.67rem;
+}
+.mafia-switch-track {
+  flex: 0 0 37px;
+  height: 22px;
+  border-radius: 20px;
+  border: 1px solid #ad967755;
+  background: #a5b4ce10;
+  padding: 3px;
+}
+.mafia-switch-track > span {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #8797b0;
+}
+.mafia-story-switch[aria-checked="true"] .mafia-switch-track {
+  background: #d1b98221;
+  border-color: #ad967788;
+}
+.mafia-story-switch[aria-checked="true"] .mafia-switch-track > span {
+  margin-left: 14px;
+  background: #e1ca95;
+}
+.mafia-story-switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.mafia-display .mafia-story-prose {
+  font-size: clamp(1.2rem, 1.7vw, 1.7rem);
+}
+.mafia-display .mafia-story-credit {
+  font-size: 0.76rem;
+}
+@media (max-width: 1000px) {
+  .mafia-main-with-private {
+    grid-template-columns: 1fr;
+  }
+  .mafia-main-with-private .mafia-private-panel {
+    grid-row: 1;
+  }
+  .mafia-private-panel .mafia-targets {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .mafia-world-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mafia-game {
+    padding: 20px 16px;
+    border-radius: 14px;
+  }
+  .mafia-masthead {
+    gap: 12px;
+    padding-bottom: 10px;
+  }
+  .mafia-masthead-rule::after {
+    display: none;
+  }
+  .mafia-masthead > div {
+    flex-shrink: 1;
+  }
+  .mafia-masthead .mafia-eyebrow {
+    font-size: 0.5rem;
+    letter-spacing: 0.13em;
+  }
+  .mafia-masthead h2 {
+    font-size: 1.6rem;
+  }
+  .mafia-stage,
+  .mafia-display .mafia-stage {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-top: 5px;
+  }
+  .mafia-manor {
+    min-height: 180px;
+    max-height: 240px;
+    width: 100%;
+    max-width: 460px;
+    justify-self: center;
+  }
+  .mafia-moon {
+    width: 45px;
+    height: 45px;
+    right: 23%;
+  }
+  .mafia-stage-copy {
+    padding-top: 8px;
+  }
+  .mafia-stage-copy h3 {
+    font-size: 2.2rem;
+    margin: 14px 0;
+  }
+  .mafia-scene-meta {
+    font-size: 0.6rem;
+    gap: 7px;
+  }
+  .mafia-stage-rail {
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 23px;
+  }
+  .mafia-progress-panel {
+    display: block;
+    padding: 18px;
+  }
+  .mafia-progress-track {
+    margin-top: 16px;
+    width: 100%;
+  }
+  .mafia-progress-copy > strong {
+    font-size: 0.81rem;
+  }
+  .mafia-progress-copy > p {
+    font-size: 0.73rem;
+  }
+  .mafia-roster-panel,
+  .mafia-private-panel,
+  .mafia-ballot,
+  .mafia-briefing {
+    padding: 20px 16px;
+  }
+  .mafia-section-heading {
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .mafia-section-heading .mafia-eyebrow {
+    font-size: 0.55rem;
+  }
+  .mafia-section-heading h3 {
+    font-size: 0.96rem;
+  }
+  .mafia-roster {
+    grid-template-columns: 1fr;
+  }
+  .mafia-private-topline {
+    flex-wrap: wrap;
+  }
+  .mafia-role-heading {
+    gap: 13px;
+  }
+  .mafia-role-heading .mafia-badge {
+    font-size: 0.56rem;
+    white-space: normal;
+  }
+  .mafia-role-heading h3 {
+    font-size: 2rem;
+  }
+  .mafia-private-panel .mafia-targets {
+    grid-template-columns: 1fr;
+  }
+  .mafia-action-buttons {
+    flex-direction: column;
+  }
+  .mafia-action-buttons .mafia-button {
+    width: 100%;
+  }
+  .mafia-rule-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .mafia-rule-wide {
+    grid-column: auto;
+  }
+  .mafia-host-controls {
+    display: block;
+    padding: 24px 0;
+  }
+  .mafia-host-buttons {
+    width: 100%;
+    margin-top: 20px;
+  }
+  .mafia-chronicle {
+    padding: 16px;
+  }
+  .mafia-chronicle summary {
+    font-size: 0.87rem;
+  }
+  .mafia-footer {
+    gap: 10px;
+    font-size: 0.56rem;
+    letter-spacing: 0;
+  }
+  .mafia-tally-row {
+    gap: 12px;
+    font-size: 0.75rem;
+  }
+  .mafia-story-scene {
+    padding: 24px 20px;
+  }
+  .mafia-story-heading {
+    align-items: flex-start;
+  }
+  .mafia-story-credit {
+    display: block;
+    font-size: 0.65rem;
+  }
+  .mafia-story-credit > span {
+    display: block;
+    margin-top: 6px;
+  }
+  .mafia-profile-card {
+    padding: 18px 16px;
+  }
+  .mafia-profile-card > summary {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .mafia-profile-card > summary > span:first-child {
+    flex-basis: calc(100% - 35px);
+    order: 0;
+  }
+  .mafia-profile-card > summary::after {
+    order: 1;
+  }
+  .mafia-profile-card > summary > .mafia-badge {
+    order: 2;
+  }
+  .mafia-profile-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .mafia-profile-actions,
+  .mafia-story-recovery {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .mafia-story-director {
+    display: block;
+    padding: 20px 16px;
+  }
+  .mafia-story-director-actions {
+    margin-top: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mafia-game *,
+  .mafia-game *::before,
+  .mafia-game *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,440 @@
+[
+  {
+    "id": "9dc2117a74ae62",
+    "answer": "pineapple",
+    "aliases": [
+      "pineapple"
+    ],
+    "credit": "Wilfredor / Wikimedia Commons / CC0. Resized and cropped.",
+    "source": "https://commons.wikimedia.org/wiki/File:Pineapple_fruit_2.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Pineapple_fruit_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Pineapple fruit 2.jpg",
+    "width": 896,
+    "height": 1000,
+    "crop": [
+      296,
+      348,
+      304,
+      304
+    ]
+  },
+  {
+    "id": "d79a7990f065c2",
+    "answer": "whisk",
+    "aliases": [
+      "whisk",
+      "balloon whisk",
+      "whisks"
+    ],
+    "credit": "Marie-Lan Nguyen / Wikimedia Commons / CC BY 2.5. Resized and cropped.",
+    "source": "https://commons.wikimedia.org/wiki/File:Balloon_spiral_ball_whisks.jpg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Balloon_spiral_ball_whisks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Balloon spiral ball whisks.jpg",
+    "width": 1280,
+    "height": 960,
+    "crop": [
+      477,
+      317,
+      326,
+      326
+    ]
+  },
+  {
+    "id": "88882a0a610d57",
+    "answer": "lemon",
+    "aliases": [
+      "lemon"
+    ],
+    "credit": "Vyacheslav Argenberg / Wikimedia Commons / CC BY 4.0. Resized and cropped.",
+    "source": "https://commons.wikimedia.org/wiki/File:Lemon,_Lemon_tree,_Florence,_Italy.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Lemon%2C_Lemon_tree%2C_Florence%2C_Italy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Lemon, Lemon tree, Florence, Italy.jpg",
+    "width": 1280,
+    "height": 853,
+    "crop": [
+      725,
+      307,
+      290,
+      290
+    ]
+  },
+  {
+    "id": "32863b6e71ae7d",
+    "answer": "strawberry",
+    "aliases": [
+      "strawberry",
+      "strawberries"
+    ],
+    "credit": "Paolo Neo / Wikimedia Commons / Public domain. Resized and cropped.",
+    "source": "https://commons.wikimedia.org/wiki/File:Strawberry_fruit_sliced.jpg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Strawberry_fruit_sliced.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Strawberry fruit sliced.jpg",
+    "width": 1280,
+    "height": 960,
+    "crop": [
+      477,
+      317,
+      326,
+      326
+    ]
+  },
+  {
+    "id": "963fc50f831dc7",
+    "answer": "broccoli",
+    "aliases": [
+      "broccoli",
+      "romanesco",
+      "romanesco broccoli"
+    ],
+    "credit": "George Chernilevsky / Wikimedia Commons / CC BY 4.0. Resized and cropped.",
+    "source": "https://commons.wikimedia.org/wiki/File:Romanesco_broccoli_2025_G2.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Romanesco_broccoli_2025_G2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Romanesco broccoli 2025 G2.jpg",
+    "width": 1280,
+    "height": 735,
+    "crop": [
+      503,
+      125,
+      249,
+      249
+    ]
+  },
+  {
+    "id": "57498582dd7070",
+    "answer": "kiwi",
+    "aliases": [
+      "kiwi",
+      "kiwifruit"
+    ],
+    "credit": "Honya / Wikimedia Commons / CC BY 3.0. Resized and cropped.",
+    "source": "https://commons.wikimedia.org/wiki/File:Kiwi-cut.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Kiwi-cut.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Kiwi-cut.jpg",
+    "width": 1250,
+    "height": 1000,
+    "crop": [
+      455,
+      330,
+      340,
+      340
+    ]
+  },
+  {
+    "id": "4ea8f11921b6f6",
+    "answer": "corn",
+    "aliases": [
+      "corn",
+      "maize",
+      "corn cob"
+    ],
+    "credit": "Daderot / Wikimedia Commons / CC0. Resized and cropped.",
+    "source": "https://commons.wikimedia.org/wiki/File:Corn_on_the_cob_-_Massachusetts.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Corn_on_the_cob_-_Massachusetts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Corn on the cob - Massachusetts.jpg",
+    "width": 787,
+    "height": 1000,
+    "crop": [
+      260,
+      366,
+      267,
+      267
+    ]
+  },
+  {
+    "id": "779c24a7798947",
+    "answer": "orange",
+    "aliases": [
+      "orange",
+      "oranges"
+    ],
+    "credit": "Unknown author / Wikimedia Commons / Public domain. Resized and cropped.",
+    "source": "https://commons.wikimedia.org/wiki/File:Ambersweet_oranges.jpg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Ambersweet_oranges.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Ambersweet oranges.jpg",
+    "width": 887,
+    "height": 1000,
+    "crop": [
+      293,
+      349,
+      301,
+      301
+    ]
+  },
+  {
+    "id": "a0d0da62906625",
+    "answer": "banana",
+    "aliases": [
+      "banana",
+      "bananas"
+    ],
+    "credit": "Elaine Mae Yon Jimin / Wikimedia Commons / CC BY 4.0. Resized and cropped.",
+    "source": "https://commons.wikimedia.org/wiki/File:Punti_(Banana).jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/Punti_%28Banana%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Punti (Banana).jpg",
+    "width": 750,
+    "height": 1000,
+    "crop": [
+      247,
+      372,
+      255,
+      255
+    ]
+  },
+  {
+    "id": "90c5f8cadf31e9",
+    "answer": "grater",
+    "aliases": [
+      "grater",
+      "cheese grater"
+    ],
+    "credit": "Peter Kerrawn from Moss Vale, Australia / Wikimedia Commons / CC BY 2.0. Resized and cropped.",
+    "source": "https://commons.wikimedia.org/wiki/File:Our_happy_kitchen_grater_-_Flickr_-_alden0249.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Our_happy_kitchen_grater_-_Flickr_-_alden0249.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Our happy kitchen grater - Flickr - alden0249.jpg",
+    "width": 750,
+    "height": 1000,
+    "crop": [
+      247,
+      372,
+      255,
+      255
+    ]
+  },
+  {
+    "id": "36fbaff3b9940f",
+    "answer": "colander",
+    "aliases": [
+      "colander",
+      "strainer"
+    ],
+    "credit": "Roman bronze colander / Wikimedia Commons / CC0. Resized and cropped.",
+    "source": "https://commons.wikimedia.org/wiki/File:Roman_bronze_colander_found_in_Pomerania.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/Roman_bronze_colander_found_in_Pomerania.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Roman bronze colander found in Pomerania.jpg",
+    "width": 1280,
+    "height": 936,
+    "crop": [
+      481,
+      309,
+      318,
+      318
+    ]
+  },
+  {
+    "id": "4b1736663703a3",
+    "answer": "scissors",
+    "aliases": [
+      "scissors"
+    ],
+    "credit": "BGN-WMCO / Wikimedia Commons / CC BY 2.5. Resized and cropped.",
+    "source": "https://commons.wikimedia.org/wiki/File:Pair_of_scissors_with_black_handle.jpg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Pair_of_scissors_with_black_handle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Pair of scissors with black handle.jpg",
+    "width": 1272,
+    "height": 1000,
+    "crop": [
+      466,
+      330,
+      340,
+      340
+    ]
+  },
+  {
+    "id": "9852f5c97eb3a8",
+    "answer": "clothespin",
+    "aliases": [
+      "clothespin",
+      "clothes peg",
+      "peg"
+    ],
+    "credit": "Сергей Михель / Wikimedia Commons / CC0. Resized and cropped.",
+    "source": "https://commons.wikimedia.org/wiki/File:Clothespin_made_in_Russia.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Clothespin_made_in_Russia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Clothespin made in Russia.jpg",
+    "width": 563,
+    "height": 1000,
+    "crop": [
+      186,
+      404,
+      191,
+      191
+    ]
+  },
+  {
+    "id": "40e0ca218d86ad",
+    "answer": "pine cone",
+    "aliases": [
+      "pine cone",
+      "pinecone"
+    ],
+    "credit": "Vyacheslav Argenberg / Wikimedia Commons / CC BY 4.0. Resized and cropped.",
+    "source": "https://commons.wikimedia.org/wiki/File:Ergaki,_Siberian_pine_cone_with_seeds_and_foliage,_Pinus_sibirica,_Sayan_Mountains,_Russia.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Ergaki%2C_Siberian_pine_cone_with_seeds_and_foliage%2C_Pinus_sibirica%2C_Sayan_Mountains%2C_Russia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Ergaki, Siberian pine cone with seeds and foliage, Pinus sibirica, Sayan Mountains, Russia.jpg",
+    "width": 1280,
+    "height": 883,
+    "crop": [
+      490,
+      291,
+      300,
+      300
+    ]
+  },
+  {
+    "id": "b9fa35513a83df",
+    "answer": "toothbrush",
+    "aliases": [
+      "toothbrush",
+      "toothbrushes"
+    ],
+    "credit": "Jonas Bergsten / Wikimedia Commons / Public domain. Resized and cropped.",
+    "source": "https://commons.wikimedia.org/wiki/File:Toothbrush_x3_20050716_002.jpg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/Toothbrush_x3_20050716_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Toothbrush x3 20050716 002.jpg",
+    "width": 1280,
+    "height": 960,
+    "crop": [
+      822,
+      144,
+      326,
+      326
+    ]
+  },
+  {
+    "id": "454e8dcbc55b2a",
+    "answer": "avocado",
+    "aliases": [
+      "avocado"
+    ],
+    "credit": "Kjokkenutstyr / Wikimedia Commons / CC BY 4.0. Resized and cropped.",
+    "source": "https://commons.wikimedia.org/wiki/File:Avocado-in-bowl.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Avocado-in-bowl.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Avocado-in-bowl.jpg",
+    "width": 800,
+    "height": 1000,
+    "crop": [
+      264,
+      364,
+      272,
+      272
+    ]
+  },
+  {
+    "id": "426947121870c4",
+    "answer": "pomegranate",
+    "aliases": [
+      "pomegranate"
+    ],
+    "credit": "איתן פרמן 16:51, 24 June 2006 (UTC) / Wikimedia Commons / Public domain. Resized and cropped.",
+    "source": "https://commons.wikimedia.org/wiki/File:Pomegranate_crown.jpg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/Pomegranate_crown.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Pomegranate crown.jpg",
+    "width": 1280,
+    "height": 960,
+    "crop": [
+      477,
+      317,
+      326,
+      326
+    ]
+  },
+  {
+    "id": "f9930df96552e1",
+    "answer": "pretzel",
+    "aliases": [
+      "pretzel"
+    ],
+    "credit": "Fumikas Sagisavas / Wikimedia Commons / CC0. Resized and cropped.",
+    "source": "https://commons.wikimedia.org/wiki/File:Pretzel_bows%F0%9F%A5%A8.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Pretzel_bows%F0%9F%A5%A8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Pretzel bows🥨.jpg",
+    "width": 1280,
+    "height": 960,
+    "crop": [
+      477,
+      317,
+      326,
+      326
+    ]
+  },
+  {
+    "id": "bf549fea93b103",
+    "answer": "walnut",
+    "aliases": [
+      "walnut",
+      "black walnut",
+      "walnuts"
+    ],
+    "credit": "Unknown author / Wikimedia Commons / Public domain. Resized and cropped.",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_Walnut_nut_and_leave_detail.JPG",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/Black_Walnut_nut_and_leave_detail.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Black Walnut nut and leave detail.JPG",
+    "width": 1280,
+    "height": 893,
+    "crop": [
+      488,
+      295,
+      303,
+      303
+    ]
+  },
+  {
+    "id": "ffd95096494770",
+    "answer": "cinnamon",
+    "aliases": [
+      "cinnamon"
+    ],
+    "credit": "formulatehealth / Wikimedia Commons / CC BY 2.0. Resized and cropped.",
+    "source": "https://commons.wikimedia.org/wiki/File:Ground_Cinnamon_Powder_and_a_Cinnamon_Stick.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/Ground_Cinnamon_Powder_and_a_Cinnamon_Stick.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "title": "File:Ground Cinnamon Powder and a Cinnamon Stick.jpg",
+    "width": 1280,
+    "height": 853,
+    "crop": [
+      495,
+      281,
+      290,
+      290
+    ]
+  }
+]

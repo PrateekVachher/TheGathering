@@ -1,0 +1,191 @@
+{
+  "title": "Party Feud \u2014 After Hours",
+  "original": true,
+  "music": "Original 32-bar 112 BPM lounge-funk score: electric keys, syncopated bass, brass call-and-response, live-style drums and fills. No speech or television samples.",
+  "narrator": "Microsoft David Desktop; installed stock Windows SAPI voice, not a real-person imitation.",
+  "questionCount": 12,
+  "questionFingerprints": [
+    "b895c8405837d122",
+    "f64f32f4bfefb6c7",
+    "2edf525a6a2f951c",
+    "092fd6bfdf7b0732",
+    "3c80fed75043492a",
+    "95fca0afcec71408",
+    "bbc19d1c5efafaa2",
+    "3210cebb55e72ac8",
+    "dbc9ba50662554b7",
+    "6711ed0432038324",
+    "ab987fdc1912b545",
+    "73aa5cc4ff3734b9"
+  ],
+  "files": [
+    {
+      "file": "effects/correct.wav",
+      "seconds": 0.9,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "effects/flip.wav",
+      "seconds": 0.27,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "effects/steal.wav",
+      "seconds": 0.85,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "effects/strike.wav",
+      "seconds": 0.48,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "effects/win.wav",
+      "seconds": 2.7,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "narration/correct.wav",
+      "seconds": 4.0688,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "narration/intro.wav",
+      "seconds": 13.6126,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "narration/q-092fd6bfdf7b0732.wav",
+      "seconds": 5.0254,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "narration/q-2edf525a6a2f951c.wav",
+      "seconds": 5.1034,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "narration/q-3210cebb55e72ac8.wav",
+      "seconds": 4.6686,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "narration/q-3c80fed75043492a.wav",
+      "seconds": 4.9986,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "narration/q-6711ed0432038324.wav",
+      "seconds": 4.5386,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "narration/q-73aa5cc4ff3734b9.wav",
+      "seconds": 5.2003,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "narration/q-95fca0afcec71408.wav",
+      "seconds": 4.8335,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "narration/q-ab987fdc1912b545.wav",
+      "seconds": 5.2235,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "narration/q-b895c8405837d122.wav",
+      "seconds": 4.9935,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "narration/q-bbc19d1c5efafaa2.wav",
+      "seconds": 4.5586,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "narration/q-dbc9ba50662554b7.wav",
+      "seconds": 4.8285,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "narration/q-f64f32f4bfefb6c7.wav",
+      "seconds": 4.9736,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "narration/results.wav",
+      "seconds": 5.4985,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "narration/reveal.wav",
+      "seconds": 5.6586,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "narration/steal.wav",
+      "seconds": 5.1386,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "narration/strike.wav",
+      "seconds": 4.8737,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    },
+    {
+      "file": "show.wav",
+      "seconds": 68.5714,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16
+    }
+  ]
+}
